@@ -5,6 +5,7 @@ import { publishedArticles } from "@/data/articles";
 const allRoutes = [
   { path: "/", priority: 1 },
   { path: "/combine", priority: 0.95 },
+  { path: "/free-week", priority: 0.95 },
   { path: "/centers", priority: 0.9 },
   { path: "/join", priority: 0.9 },
   { path: "/method", priority: 0.85 },

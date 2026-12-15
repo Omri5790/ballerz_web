@@ -3,6 +3,7 @@ import "./globals.css";
 import { site } from "@/data/site";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import SiteChrome from "@/components/layout/SiteChrome";
 import Grain from "@/components/ui/Grain";
 import RevealEngine from "@/components/ui/RevealEngine";
 
@@ -75,9 +76,13 @@ export default function RootLayout({
       <body className="bg-ink text-bone antialiased">
         <Grain />
         <RevealEngine />
-        <Header />
+        <SiteChrome>
+          <Header />
+        </SiteChrome>
         <main id="main">{children}</main>
-        <Footer />
+        <SiteChrome>
+          <Footer />
+        </SiteChrome>
       </body>
     </html>
   );

@@ -386,3 +386,28 @@ body {
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 input[type="number"] { -moz-appearance: textfield; }
+
+/* ============================================================
+   LANDING — /free-week-b
+   ============================================================ */
+
+/* מרקר כתום מאחורי שורת הבסיס של משפט מפתח במכתב */
+.marker {
+  color: inherit;
+  font-weight: 700;
+  background: none;
+  text-decoration: underline 0.3em var(--color-flare);
+  text-underline-offset: -0.06em;
+  text-decoration-skip-ink: none;
+}
+
+/* תחתית קרועה של נייר קבלה */
+.receipt {
+  --t: 12px;
+  -webkit-mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--t) * 2) var(--t) repeat-x,
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--t)) no-repeat;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--t) * 2) var(--t) repeat-x,
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--t)) no-repeat;
+}
