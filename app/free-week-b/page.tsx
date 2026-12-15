@@ -255,6 +255,9 @@ export default function FreeWeekLetterPage() {
         <div className={cn(wide, "flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-6")}>
           <Logo className="h-4 text-bone" />
           <nav className="flex flex-wrap gap-x-6" aria-label="קישורים">
+            <Link href="/privacy" className="flex min-h-11 items-center hover:text-bone">
+              מדיניות פרטיות
+            </Link>
             <Link href="/" className="flex min-h-11 items-center hover:text-bone">
               לאתר המלא
             </Link>

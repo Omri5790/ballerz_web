@@ -110,6 +110,9 @@ export default function Footer() {
           <p className="spec spec-sm text-asphalt-2">
             © {year} {site.name} · ALL RIGHTS RESERVED
           </p>
+          <Link href="/privacy" className="link-flare text-sm text-bone/80 hover:text-bone">
+            מדיניות פרטיות
+          </Link>
           <p className="spec spec-sm text-asphalt-2">BUILT WITH INTENT · EST {site.since}</p>
         </div>
       </Container>

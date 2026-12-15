@@ -14,6 +14,7 @@ const allRoutes = [
   { path: "/clubs", priority: 0.7 },
   { path: "/clubs/contact", priority: 0.6 },
   { path: "/about", priority: 0.6 },
+  { path: "/privacy", priority: 0.2 },
 ];
 
 const routes = allRoutes.filter(

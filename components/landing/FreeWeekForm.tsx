@@ -245,7 +245,12 @@ export default function FreeWeekForm({
           <CtaInner>{cta}</CtaInner>
         </button>
 
-        <p className="mt-3 text-[0.9rem] leading-relaxed text-ink/75">{copy.note}</p>
+        <p className="mt-3 text-[0.9rem] leading-relaxed text-ink/75">
+          {copy.note}{" "}
+          <a href="/privacy" target="_blank" className="underline underline-offset-4 hover:text-ink">
+            מדיניות פרטיות
+          </a>
+        </p>
       </form>
     </div>
   );
