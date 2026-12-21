@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
-import Centers from "@/components/sections/Centers";
 import WhatIsBallerz from "@/components/home/WhatIsBallerz";
 import PlayerPath from "@/components/home/PlayerPath";
-import WhatYouGet from "@/components/home/WhatYouGet";
-import Community from "@/components/home/Community";
-import Parents from "@/components/home/Parents";
-import Membership from "@/components/home/Membership";
 import Proof from "@/components/home/Proof";
-import Faq from "@/components/sections/Faq";
 import FounderStrip from "@/components/home/FounderStrip";
 import AuthorityStrip from "@/components/home/AuthorityStrip";
 import AppShowcase from "@/components/sections/AppShowcase";
@@ -17,7 +11,6 @@ import OtherWorlds from "@/components/sections/OtherWorlds";
 import Ticker from "@/components/ui/Ticker";
 import { site } from "@/data/site";
 import { centers } from "@/data/centers";
-import { faq } from "@/data/faq";
 
 export const metadata: Metadata = {
   title: "BALLERZ — אקדמיית כדורסל ופיתוח שחקנים | מודיעין וירושלים",
@@ -40,14 +33,6 @@ const tickerA = [
   "BUILD YOUR GAME",
 ];
 
-const tickerB = [
-  "BENCH",
-  "ROTATION",
-  "6TH MAN",
-  "STARTER",
-  "LEADER",
-];
-
 const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "SportsActivityLocation",
@@ -61,16 +46,6 @@ const orgJsonLd = {
   sameAs: [site.social.instagram].filter(Boolean),
 };
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faq.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a.join(" ") },
-  })),
-};
-
 export default function HomePage() {
   return (
     <>
@@ -78,11 +53,11 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
 
+      {/*
+        דף הבית הוא דלת: מי אנחנו, למה לסמוך עלינו, ופעולה אחת (השארת פרטים).
+        הפירוט המלא (חברות, מרכזים, שאלות) יושב ב-/parents. החלטה מ-2026-12-21.
+      */}
       {/* 01 */} <Hero />
       <AuthorityStrip />
       <Ticker items={tickerA} tone="flare" />
@@ -91,13 +66,6 @@ export default function HomePage() {
       {/* 04 */} <AppShowcase index="04" />
       {/* 05 */} <Proof index="05" />
       {/* 06 */} <FounderStrip index="06" />
-      {/* 07 */} <Parents index="07" />
-      {/* 08 */} <WhatYouGet index="08" />
-      {/* 09 */} <Membership index="09" />
-      {/* 10 */} <Community index="10" />
-      {/* 11 */} <Centers index="11" />
-      {/* 12 */} <Faq index="12" />
-      <Ticker items={tickerB} tone="ink" reverse />
       <FinalCta />
       <OtherWorlds />
     </>

@@ -40,17 +40,16 @@ export const improvementGoals = [
 export const grades = ["ה׳", "ו׳", "ז׳", "ח׳", "ט׳", "י׳", "יא׳", "יב׳"];
 
 /**
- * טופס ההרשמה הקצר — זה מה שמוצג באתר.
- * 7 שדות בלבד. כל מה שמעבר נשאל בשיחה, לא בטופס.
+ * טופס השארת הפרטים: מה שמוצג באתר.
+ * 4 שדות חובה ואחד רשות. מועדון, טלפון שחקן וכל השאר נשאלים בשיחת האפיון (2026-12-21).
+ * שמות השדות לא השתנו, כדי שה-webhook ימשיך לקבל את אותם מפתחות.
  */
 export const playerFormFields: FormField[] = [
-  { name: "playerName", label: "שם השחקן", type: "text", required: true, autoComplete: "name" },
+  { name: "parentName", label: "שם הורה", type: "text", required: true, autoComplete: "name" },
+  { name: "parentPhone", label: "טלפון", type: "tel", required: true, autoComplete: "tel" },
+  { name: "playerName", label: "שם השחקן (לא חובה)", type: "text" },
   { name: "grade", label: "כיתה", type: "select", options: grades, required: true },
-  { name: "club", label: "מועדון", type: "text", required: true, placeholder: "המועדון שבו השחקן משחק" },
   { name: "center", label: "מרכז מועדף", type: "select", options: [], required: true }, // options מוזרקות מ-data/centers
-  { name: "parentName", label: "שם הורה", type: "text", required: true },
-  { name: "parentPhone", label: "טלפון הורה", type: "tel", required: true, autoComplete: "tel" },
-  { name: "playerPhone", label: "טלפון שחקן", type: "tel", autoComplete: "tel" },
 ];
 
 /**

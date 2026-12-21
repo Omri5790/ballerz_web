@@ -55,7 +55,7 @@ export default function RegisterBlock({
       id="register"
       index={index}
       label={label}
-      meta={payment?.url ? "07 FIELDS · THEN PAYMENT" : "07 FIELDS · NO PAYMENT"}
+      meta={String(fields.length).padStart(2, "0") + (payment?.url ? " FIELDS · THEN PAYMENT" : " FIELDS · NO PAYMENT")}
       tone="ink"
     >
       <div className="grid gap-12 md:grid-cols-12 md:gap-14">

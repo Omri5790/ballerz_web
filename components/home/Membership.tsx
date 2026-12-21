@@ -69,9 +69,6 @@ export default function Membership({ index = "11" }: { index?: string }) {
               <Button href={cta.joinMembership.href} variant="flare" size="lg">
                 {cta.joinMembership.label}
               </Button>
-              <Button href={cta.combine.href} variant="bone" size="lg">
-                {cta.combine.label}
-              </Button>
             </div>
           </div>
 

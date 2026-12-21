@@ -99,7 +99,7 @@ export default function Centers({
                     href={`${cta.join.href}?center=${encodeURIComponent(c.city)}`}
                     className="group/btn inline-flex w-full items-center justify-between gap-4 border border-asphalt/45 px-5 py-4 text-sm text-bone transition-colors duration-400 hover:border-flare hover:bg-flare hover:text-ink sm:w-auto sm:justify-start"
                   >
-                    הרשמה ל-{c.city}
+                    השארת פרטים · {c.city}
                     <svg
                       aria-hidden
                       viewBox="0 0 24 12"

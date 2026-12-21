@@ -66,7 +66,7 @@ export default function Players() {
             <Button href={cta.join.href} variant="flare" size="lg">
               {cta.join.label}
             </Button>
-            <Button href="/method" variant="ink" size="lg">
+            <Button href="/parents" variant="ink" size="lg">
               איך זה עובד
             </Button>
           </div>

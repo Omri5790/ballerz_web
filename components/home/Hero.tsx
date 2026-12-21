@@ -94,29 +94,32 @@ export default function Hero() {
             data-reveal
             style={delay(440)}
           >
-            המאמן מכניס למשחק שחקן שהוא סומך עליו. ב-BALLERZ בונים את האמון הזה: מאבחנים
+            המאמן מכניס למשחק שחקן שהוא סומך עליו. ב-BALLERZ בונים את האמון הזה: מבינים
             מה עוצר אותך, נותנים תוכנית לשבוע באפליקציה, ובודקים שהיא עוברת מהאימון למשחק.
             <span className="mt-2 block text-asphalt-2">
               מכיתה ה׳ ומעלה · לשחקנים שכבר משחקים בקבוצה
             </span>
+            <Link href="/centers" className="link-flare mt-2 inline-block text-sm text-bone/80">
+              {centers.map((c) => c.city).join(" · ")}: ימים ושעות
+            </Link>
           </p>
 
-          {/* שני מסלולים: הורה (ראשי, הוא משלם) ושחקן */}
+          {/* פעולה אחת: השארת פרטים. ולמי שעוד בודק: איך זה עובד */}
           <div
             className="flex w-full flex-col gap-px bg-asphalt/40 sm:w-fit sm:flex-row lg:col-span-6 lg:ms-auto"
             data-reveal
             style={delay(560)}
           >
             <Link
-              href={cta.forParents.href}
+              href={cta.heroPrimary.href}
               className="group relative flex min-w-0 items-center justify-between gap-5 overflow-hidden bg-flare px-5 py-5 sm:min-w-[15rem] md:px-6"
             >
               <span className="relative z-10 min-w-0">
                 <span className="spec block text-ink/60 transition-colors duration-500 group-hover:text-flare">
-                  {cta.forParents.sub}
+                  {cta.heroPrimary.sub}
                 </span>
                 <span className="mt-1.5 block text-[0.95rem] font-medium text-ink transition-colors duration-500 group-hover:text-bone">
-                  {cta.forParents.label}
+                  {cta.heroPrimary.label}
                 </span>
               </span>
               <span
@@ -127,15 +130,15 @@ export default function Hero() {
             </Link>
 
             <Link
-              href={cta.forPlayers.href}
+              href={cta.heroSecondary.href}
               className="group relative flex min-w-0 items-center justify-between gap-5 overflow-hidden bg-ink-2 px-5 py-5 sm:min-w-[15rem] md:px-6"
             >
               <span className="relative z-10 min-w-0">
                 <span className="spec block text-asphalt-2 transition-colors duration-500 group-hover:text-ink/60">
-                  {cta.forPlayers.sub}
+                  {cta.heroSecondary.sub}
                 </span>
                 <span className="mt-1.5 block text-[0.95rem] text-bone transition-colors duration-500 group-hover:text-ink">
-                  {cta.forPlayers.label}
+                  {cta.heroSecondary.label}
                 </span>
               </span>
               <span

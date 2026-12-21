@@ -104,7 +104,7 @@ export default function WhatIsBallerz({ index = "02" }: { index?: string }) {
         />
       </div>
 
-      {/* הפירוט המלא של התכנית יושב ב-/method — דף הבית לא חוזר עליו */}
+      {/* הפירוט המלא של התכנית יושב ב-/parents — דף הבית לא חוזר עליו */}
       <Link
         href={cta.program.href}
         className="group mt-px flex items-center justify-between gap-6 border border-asphalt/40 bg-ink-2 px-6 py-6 transition-colors duration-500 hover:border-flare hover:bg-ink md:px-8"

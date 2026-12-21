@@ -227,7 +227,7 @@ export default async function ArticlePage({ params }: Props) {
 
         <div className="mt-12 flex flex-wrap gap-4" data-reveal>
           <Button href="/join" variant="flare" size="lg">
-            לתיאום שיחת אפיון
+            השארת פרטים
           </Button>
           <Button href="/parents" variant="bone" size="lg">
             איך עובדים ב-BALLERZ

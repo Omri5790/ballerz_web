@@ -7,26 +7,25 @@ export type NavItem = {
 };
 
 /**
- * ניווט ראשי — עולם השחקנים קודם.
- * מועדונים ירדו לפוטר בלבד: הם קהל B2B ולא חלק ממסלול ההרשמה.
+ * ניווט ראשי: עמוד אחד לכל קהל (2026-12-21).
+ * הורים ושחקנים: /parents. בתי ספר: /schools. /method מפנה ל-/parents (301).
+ * מועדונים בפוטר בלבד: קהל B2B, לא חלק ממסלול ההרשמה.
  */
 export const primaryNav: NavItem[] = [
+  { label: "איך זה עובד", labelEn: "HOW IT WORKS", href: "/parents" },
   { label: "מרכזים", labelEn: "CENTERS", href: "/centers" },
-  { label: "התכנית", labelEn: "PROGRAM", href: "/method" },
-  { label: "להורים", labelEn: "PARENTS", href: "/parents" },
+  { label: "מאמרים", labelEn: "ARTICLES", href: "/articles" },
   { label: "בתי ספר", labelEn: "SCHOOLS", href: "/schools" },
   { label: "אודות", labelEn: "ABOUT", href: "/about" },
 ];
 
 export const footerNav: NavItem[] = [
   { label: "מרכזים", labelEn: "CENTERS", href: "/centers" },
-  { label: "התכנית המקצועית", labelEn: "PROGRAM", href: "/method" },
-  { label: "קהילה", labelEn: "COMMUNITY", href: "/#community" },
-  { label: "להורים", labelEn: "PARENTS", href: "/parents" },
-  { label: "החברות", labelEn: "MEMBERSHIP", href: "/#membership" },
+  { label: "איך זה עובד", labelEn: "HOW IT WORKS", href: "/parents" },
+  { label: "החברות", labelEn: "MEMBERSHIP", href: "/parents#membership" },
   { label: "מאמרים להורים", labelEn: "ARTICLES", href: "/articles" },
-  { label: "שאלות ותשובות", labelEn: "FAQ", href: "/#faq" },
-  { label: "הרשמה", labelEn: "JOIN", href: "/join" },
+  { label: "שאלות ותשובות", labelEn: "FAQ", href: "/parents#faq" },
+  { label: "השארת פרטים", labelEn: "JOIN", href: "/join" },
 ];
 
 /** עולמות נוספים — מופיעים בפוטר בעמודה נפרדת */

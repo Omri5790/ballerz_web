@@ -9,6 +9,9 @@ import FounderStrip from "@/components/home/FounderStrip";
 import Faq from "@/components/sections/Faq";
 import FinalCta from "@/components/sections/FinalCta";
 import ArticlesTeaser from "@/components/sections/ArticlesTeaser";
+import Membership from "@/components/home/Membership";
+import Centers from "@/components/sections/Centers";
+import { faq } from "@/data/faq";
 import { parentsPage, parentPains, parentSteps, parentFit } from "@/data/parentsPage";
 import { parents } from "@/data/community";
 import { cta } from "@/data/site";
@@ -21,9 +24,28 @@ export const metadata: Metadata = {
   alternates: { canonical: "/parents" },
 };
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a.join(" ") },
+  })),
+};
+
+/**
+ * העמוד המלא של המועדון, להורים ולשחקנים (2026-12-21).
+ * דף הבית הוא הדלת, וכאן כל הפירוט: איך זה עובד, מה כוללת החברות, מרכזים ושאלות.
+ * פעולה אחת בכל העמוד: השארת פרטים.
+ */
 export default function ParentsPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <PageHero
         eyebrow="FOR PARENTS"
         meta="WHAT YOU SHOULD KNOW"
@@ -40,7 +62,7 @@ export default function ParentsPage() {
       >
         <div className="flex flex-wrap gap-4">
           <Button href={cta.join.href} variant="flare" size="lg">
-            לתיאום שיחת אפיון
+            {cta.join.label}
           </Button>
           <Button href="#how" variant="bone" size="lg">
             איך זה עובד
@@ -100,13 +122,23 @@ export default function ParentsPage() {
             </li>
           ))}
         </ol>
+
+        <div className="mt-10 flex flex-wrap items-center gap-5" data-reveal>
+          <Button href={cta.join.href} variant="flare" size="lg">
+            {cta.join.label}
+          </Button>
+          <span className="body-he text-sm text-ink/60">נחזור אליכם לשיחת אפיון. בלי תשלום בשלב הזה.</span>
+        </div>
       </Section>
 
       {/* 03: האפליקציה */}
       <AppShowcase index="03" />
 
-      {/* 04: הוכחות */}
-      <Section index="04" label="PROOF" meta="REAL MESSAGES" tone="ink">
+      {/* 04: מה כוללת החברות */}
+      <Membership index="04" />
+
+      {/* 05: הוכחות */}
+      <Section index="05" label="PROOF" meta="REAL MESSAGES" tone="ink">
         <h2 className="display-he t-h1-he max-w-3xl text-bone" data-reveal>
           מה הורים כתבו לנו.
         </h2>
@@ -118,8 +150,8 @@ export default function ParentsPage() {
         </div>
       </Section>
 
-      {/* 05: למי זה מתאים, ומה אנחנו לא מבטיחים */}
-      <Section index="05" label="STRAIGHT TALK" meta="FIT" tone="ink2">
+      {/* 06: למי זה מתאים, ומה אנחנו לא מבטיחים */}
+      <Section index="06" label="STRAIGHT TALK" meta="FIT" tone="ink2">
         <h2 className="display-he t-h1-he max-w-3xl text-bone" data-reveal>
           זה לא מתאים לכל ילד. וזה בסדר.
         </h2>
@@ -153,16 +185,25 @@ export default function ParentsPage() {
           <span className="spec text-asphalt-2">WHAT WE DON&apos;T PROMISE</span>
           <p className="body-he mt-3 text-[1rem] text-bone/85">{parents.honest}</p>
         </div>
+
+        <div className="mt-10" data-reveal>
+          <Button href={cta.join.href} variant="flare" size="lg">
+            {cta.join.label}
+          </Button>
+        </div>
       </Section>
 
-      {/* 06: המאמן */}
-      <FounderStrip index="06" />
+      {/* 07: המאמן */}
+      <FounderStrip index="07" />
 
-      {/* 07: שאלות */}
-      <Faq index="07" />
+      {/* 08: מרכזים */}
+      <Centers index="08" />
 
-      {/* 08: מאמרים */}
-      <ArticlesTeaser index="08" />
+      {/* 09: שאלות */}
+      <Faq index="09" />
+
+      {/* 10: מאמרים */}
+      <ArticlesTeaser index="10" />
 
       <FinalCta />
     </>

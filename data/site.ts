@@ -91,7 +91,7 @@ export const entry = features.combine
   : {
       stepEn: "STEP 01 · GET IN TOUCH",
       titleEn: ["START", "THE PROCESS"] as const,
-      body: "משאירים פרטים, מדברים בוואטסאפ, ומשבצים אימון ניסיון במרכז הקרוב.",
+      body: "משאירים פרטים, אנחנו חוזרים אליכם לשיחת אפיון, ובונים לשחקן תוכנית אישית.",
       lead: "משאירים פרטים ואנחנו חוזרים אליכם בוואטסאפ עם כל המידע על המרכז, התכנית והחברות.",
       short: "רוצים להצטרף לתכנית? משאירים פרטים ואנחנו חוזרים אליכם בוואטסאפ.",
       whatsapp: "היי, אני רוצה להצטרף ל-BALLERZ 🏀",
@@ -106,23 +106,23 @@ export const cta = {
   /** ה-CTA הראשי. מתחלף אוטומטית לפי features.combine. */
   combine: features.combine
     ? { label: "להרשמה ל-Combine", href: "/combine#register" }
-    : { label: "להרשמה למרכז", href: "/join" },
+    : { label: "השארת פרטים", href: "/join" },
   combineShort: features.combine
     ? { label: "להרשמה ל-Combine", href: "/combine#register" }
     : { label: "השארת פרטים", href: "/join" },
   centers: { label: "לצפייה במרכזי האימון", href: "/centers" },
   join: { label: "השארת פרטים", href: "/join" },
-  joinMembership: { label: "אני רוצה להצטרף", href: "/join" },
+  joinMembership: { label: "השארת פרטים", href: "/join" },
   talk: { label: "דברו איתנו", href: "/join#talk" },
-  program: { label: "לתכנית המקצועית", href: "/method" },
+  program: { label: "איך זה עובד", href: "/parents#how" },
   clubs: { label: "למועדונים", href: "/clubs" },
   clubsTalk: { label: "דברו איתנו על פתיחת מרכז", href: "/clubs/contact" },
   clubsShort: { label: "דברו איתנו", href: "/clubs/contact" },
   schools: { label: "לעמוד בתי הספר", href: "/schools" },
   players: { label: "לשחקנים ולהורים", href: "/join" },
-  /** שני המסלולים ב-Hero: הורה ושחקן */
-  forParents: { label: "אני הורה", sub: "איך זה עובד", href: "/parents" },
-  forPlayers: { label: "אני שחקן", sub: "שבוע ניסיון", href: "/free-week" },
+  /** ה-Hero: פעולה ראשית אחת (השארת פרטים) וקישור משני למי שעוד בודק */
+  heroPrimary: { label: "השארת פרטים", sub: "נחזור אליכם לשיחת אפיון", href: "/join" },
+  heroSecondary: { label: "איך זה עובד", sub: "להורים", href: "/parents" },
 } as const;
 
 /** קישור וואטסאפ ישיר — לשימוש ב-CTA משניים */
