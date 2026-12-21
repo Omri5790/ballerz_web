@@ -78,11 +78,13 @@ export default function FreeWeekLetterPage() {
             <p className="mt-4 max-w-[32rem] text-[1.1rem] leading-[1.55] lg:mt-6 lg:text-[1.25rem]">
               {hero.lead}
             </p>
-            <CtaLink className="mt-5 w-full sm:w-auto lg:mt-8">{letterCta}</CtaLink>
             <p className="mt-4 text-base leading-normal text-ink/75">
               {hero.fit}. {centers.map((c) => c.city).join(" ו")}.
             </p>
-            <FreeWeekDeadline tone="light" className="mt-5 max-w-[32rem]" />
+            <FreeWeekDeadline compact tone="light" className="mt-5 max-w-[32rem]" />
+            <div className="-mx-5 mt-6 max-w-[34rem] md:mx-0">
+              <FreeWeekForm id="start" title={final.formTitle} cta={letterCta} />
+            </div>
           </div>
         </div>
       </section>
@@ -249,7 +251,7 @@ export default function FreeWeekLetterPage() {
             <p className="mt-8 hidden max-w-[30rem] border-t border-bone/50 pt-6 lg:block">{final.ps}</p>
           </div>
           <div className="-mx-5 md:mx-0">
-            <FreeWeekForm id="start" title={final.formTitle} cta={letterCta} />
+            <FreeWeekForm id="start-2" title={final.formTitle} cta={letterCta} />
           </div>
           <p className="max-w-[30rem] lg:hidden">{final.ps}</p>
         </div>

@@ -105,8 +105,7 @@ export default function FreeWeekPage() {
             <p className="mt-3 max-w-[34rem] text-base text-bone/75 lg:max-w-[23rem]">
               {hero.fit}. {centers.map((c) => c.city).join(" ו")}.
             </p>
-            <FreeWeekDeadline className="mt-5 max-w-[34rem] lg:max-w-[23rem]" />
-            <CtaLink className="mt-5 w-full sm:w-auto lg:hidden">{freeWeekCta}</CtaLink>
+            <FreeWeekDeadline compact className="mt-5 max-w-[34rem] lg:max-w-[23rem]" />
           </div>
 
           <div className="relative z-10">

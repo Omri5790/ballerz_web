@@ -31,9 +31,12 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function FreeWeekDeadline({
   tone = "dark",
+  compact = false,
   className,
 }: {
   tone?: "dark" | "light";
+  /** שורה אחת, בלי ההסבר. לראש הדף, כדי שהטופס יופיע מיד אחריו */
+  compact?: boolean;
   className?: string;
 }) {
   const [left, setLeft] = useState<number | null>(null);
@@ -57,6 +60,35 @@ export default function FreeWeekDeadline({
         ];
 
   const light = tone === "light";
+
+  if (compact) {
+    const days = s === null ? 0 : Math.floor(s / 86400);
+    const clock =
+      s === null ? null : `${pad(Math.floor((s % 86400) / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
+    return (
+      <p
+        className={cn(
+          "flex flex-wrap items-baseline gap-x-3 gap-y-1 border-s-4 border-flare py-2 ps-3 text-[0.98rem] font-bold",
+          light ? "text-ink" : "text-bone",
+          className,
+        )}
+        role="timer"
+        aria-live="off"
+      >
+        <span>{urgency.labelShort}</span>
+        {clock === null ? (
+          <span className="text-flare">{urgency.closesAt}</span>
+        ) : (
+          <span className="text-[1.25rem] text-flare">
+            {days > 0 && <span className="tabular-nums">{days} ימים ו־</span>}
+            <span className="tabular-nums" dir="ltr">
+              {clock}
+            </span>
+          </span>
+        )}
+      </p>
+    );
+  }
 
   return (
     <div
