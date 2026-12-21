@@ -9,7 +9,7 @@ import AppShowcase from "@/components/sections/AppShowcase";
 import FinalCta from "@/components/sections/FinalCta";
 import OtherWorlds from "@/components/sections/OtherWorlds";
 import Ticker from "@/components/ui/Ticker";
-import { site } from "@/data/site";
+import { cta, site } from "@/data/site";
 import { centers } from "@/data/centers";
 
 export const metadata: Metadata = {
@@ -66,7 +66,7 @@ export default function HomePage() {
       {/* 04 */} <AppShowcase index="04" />
       {/* 05 */} <Proof index="05" />
       {/* 06 */} <FounderStrip index="06" />
-      <FinalCta />
+      <FinalCta freeWeek={cta.freeWeek.href} />
       <OtherWorlds />
     </>
   );

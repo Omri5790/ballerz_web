@@ -61,8 +61,8 @@ export default function ParentsPage() {
         lead={parentsPage.lead}
       >
         <div className="flex flex-wrap gap-4">
-          <Button href={cta.join.href} variant="flare" size="lg">
-            {cta.join.label}
+          <Button href={cta.freeWeekParents.href} variant="flare" size="lg">
+            {cta.freeWeekParents.label}
           </Button>
           <Button href="#how" variant="bone" size="lg">
             איך זה עובד
@@ -124,8 +124,8 @@ export default function ParentsPage() {
         </ol>
 
         <div className="mt-10 flex flex-wrap items-center gap-5" data-reveal>
-          <Button href={cta.join.href} variant="flare" size="lg">
-            {cta.join.label}
+          <Button href={cta.freeWeekParents.href} variant="flare" size="lg">
+            {cta.freeWeekParents.label}
           </Button>
           <span className="body-he text-sm text-ink/60">נחזור אליכם לשיחת אפיון. בלי תשלום בשלב הזה.</span>
         </div>
@@ -187,8 +187,8 @@ export default function ParentsPage() {
         </div>
 
         <div className="mt-10" data-reveal>
-          <Button href={cta.join.href} variant="flare" size="lg">
-            {cta.join.label}
+          <Button href={cta.freeWeekParents.href} variant="flare" size="lg">
+            {cta.freeWeekParents.label}
           </Button>
         </div>
       </Section>
@@ -205,7 +205,7 @@ export default function ParentsPage() {
       {/* 10: מאמרים */}
       <ArticlesTeaser index="10" />
 
-      <FinalCta />
+      <FinalCta freeWeek={cta.freeWeekParents.href} />
     </>
   );
 }

@@ -98,6 +98,13 @@ export const entry = features.combine
       question: "היי, יש לי שאלה לגבי התכנית של BALLERZ",
     };
 
+/** הכרטיס הראשי בסוף דף הבית ועמוד ההורים: שבוע ניסיון חינם */
+export const freeWeekEntry = {
+  stepEn: "FREE WEEK · 3 SPOTS A WEEK",
+  titleEn: ["ONE WEEK.", "ON US."] as const,
+  body: "אימון בקבוצה קטנה, האפליקציה ומעקב אישי של עמרי. ההרשמה לשבוע הקרוב נסגרת בחמישי ב-20:00.",
+};
+
 /**
  * CTA מרכזיים.
  * combine = ה-CTA הראשי בתקופת ההשקה. מופיע בהדר, בהירו ובסוף כל עמוד.
@@ -121,7 +128,10 @@ export const cta = {
   schools: { label: "לעמוד בתי הספר", href: "/schools" },
   players: { label: "לשחקנים ולהורים", href: "/join" },
   /** ה-Hero: פעולה ראשית אחת (השארת פרטים) וקישור משני למי שעוד בודק */
-  heroPrimary: { label: "השארת פרטים", sub: "נחזור אליכם לשיחת אפיון", href: "/join" },
+  /** שבוע ניסיון חינם (עמרי, 2026-12-21). /free-week לקהל מעורב, /free-week-b להורים (עם הפיקסל) */
+  freeWeek: { label: "שבוע ניסיון חינם", href: "/free-week" },
+  freeWeekParents: { label: "שבוע ניסיון חינם", href: "/free-week-b" },
+  heroPrimary: { label: "שבוע ניסיון חינם", sub: "עד 3 שחקנים חדשים בשבוע", href: "/free-week" },
   heroSecondary: { label: "איך זה עובד", sub: "להורים", href: "/parents" },
 } as const;
 

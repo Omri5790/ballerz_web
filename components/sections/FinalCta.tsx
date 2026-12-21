@@ -1,11 +1,18 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Section";
-import { cta, entry, features, site, whatsappLink } from "@/data/site";
+import { cta, entry, features, freeWeekEntry, site, whatsappLink } from "@/data/site";
 import { combine } from "@/data/combine";
 import { centers } from "@/data/centers";
 import { delay } from "@/lib/cn";
 
-export default function FinalCta() {
+/**
+ * freeWeek: כתובת דף שבוע הניסיון. כשהיא קיימת, הכרטיס הראשי מוביל לשבוע הניסיון
+ * (דף הבית ועמוד ההורים), ו"השארת פרטים" נשאר משני.
+ */
+export default function FinalCta({ freeWeek }: { freeWeek?: string } = {}) {
+  const main = freeWeek
+    ? { href: freeWeek, ...freeWeekEntry, label: cta.freeWeek.label }
+    : { href: cta.combine.href, stepEn: entry.stepEn, titleEn: entry.titleEn, body: entry.body, label: cta.combine.label };
   const wa = whatsappLink("היי, הגעתי מהאתר של BALLERZ ואני רוצה לשמוע על התכנית 🏀");
 
   return (
@@ -38,7 +45,7 @@ export default function FinalCta() {
       <div className="relative mt-12 grid gap-px bg-asphalt/35 md:mt-16 md:grid-cols-2">
         {/* ראשי */}
         <Link
-          href={cta.combine.href}
+          href={main.href}
           className="group relative flex min-h-[17rem] flex-col justify-between overflow-hidden bg-flare p-8 text-ink md:min-h-[21rem] md:p-12"
           data-reveal
         >
@@ -48,15 +55,15 @@ export default function FinalCta() {
           />
           <span className="relative z-10">
             <span className="spec block text-ink/60 transition-colors duration-500 group-hover:text-flare">
-              {entry.stepEn}
+              {main.stepEn}
             </span>
             <span className="display t-h2 mt-6 block text-ink transition-colors duration-500 group-hover:text-bone">
-              {entry.titleEn[0]}
+              {main.titleEn[0]}
               <br />
-              {entry.titleEn[1]}
+              {main.titleEn[1]}
             </span>
             <span className="body-he mt-4 block max-w-sm text-[0.95rem] text-ink/75 transition-colors duration-500 group-hover:text-bone/75">
-              {entry.body}
+              {main.body}
             </span>
             {features.combine && (
               <span className="spec mt-4 block text-ink/60 transition-colors duration-500 group-hover:text-flare">
@@ -65,7 +72,7 @@ export default function FinalCta() {
             )}
           </span>
           <span className="relative z-10 mt-8 inline-flex items-center gap-4 border-b border-ink/30 pb-3 text-sm font-medium text-ink transition-colors duration-500 group-hover:border-flare group-hover:text-flare">
-            {cta.combine.label}
+            {main.label}
             <Arrow />
           </span>
         </Link>
