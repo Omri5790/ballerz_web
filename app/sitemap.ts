@@ -10,6 +10,7 @@ import { publishedParentArticles } from "@/data/parentArticles";
 const allRoutes = [
   { path: "/", priority: 1, updated: "2026-12-21" },
   { path: "/parents", priority: 0.9, updated: "2026-12-21" },
+  { path: "/personal-coaching", priority: 0.8, updated: "2026-12-21" },
   { path: "/articles", priority: 0.8, updated: "2026-12-21" },
   { path: "/combine", priority: 0.95, updated: "2026-11-24" },
   { path: "/free-week", priority: 0.95, updated: "2026-12-15" },

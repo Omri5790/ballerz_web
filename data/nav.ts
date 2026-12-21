@@ -24,6 +24,7 @@ export const footerNav: NavItem[] = [
   { label: "איך זה עובד", labelEn: "HOW IT WORKS", href: "/parents" },
   { label: "החברות", labelEn: "MEMBERSHIP", href: "/parents#membership" },
   { label: "מאמרים להורים", labelEn: "ARTICLES", href: "/articles" },
+  { label: "מאמן כדורסל אישי?", labelEn: "PERSONAL COACHING", href: "/personal-coaching" },
   { label: "שאלות ותשובות", labelEn: "FAQ", href: "/parents#faq" },
   { label: "השארת פרטים", labelEn: "JOIN", href: "/join" },
 ];
