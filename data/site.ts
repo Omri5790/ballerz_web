@@ -41,6 +41,8 @@ export const site = {
    */
   tracking: {
     metaPixelId: "" as string,
+    /** קוד אימות של Google Search Console, לנכס https://www.ballerz-basketball.co.il/. לא למחוק: בלעדיו האימות נופל */
+    googleSiteVerification: "ZGkF_cWFDlcXslA_j9Rd9LD293P2uwDQ71wTt085vzA",
   },
 
   /**

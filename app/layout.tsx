@@ -44,6 +44,7 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
+  verification: { google: site.tracking.googleSiteVerification },
 };
 
 export const viewport: Viewport = {
