@@ -8,6 +8,7 @@ import MediaSlot from "@/components/ui/MediaSlot";
 import LeadForm from "@/components/forms/LeadForm";
 import Testimonials from "@/components/sections/Testimonials";
 import ElementsGrid from "@/components/sections/ElementsGrid";
+import ElementsWorkshop from "@/components/sections/ElementsWorkshop";
 import { schoolFormFields } from "@/data/forms";
 import { elements, elementsCopy } from "@/data/elements";
 import { publishedArticles } from "@/data/articles";
@@ -153,8 +154,11 @@ export default function SchoolsPage() {
         </p>
       </Section>
 
-      {/* 03 — מה שהמחקר מראה */}
-      <Section id="evidence" index="03" label="THE EVIDENCE" meta="PEER REVIEWED" tone="ink">
+      {/* 03 — סדנת ELEMENTS */}
+      <ElementsWorkshop index="03" />
+
+      {/* 04 — מה שהמחקר מראה */}
+      <Section id="evidence" index="04" label="THE EVIDENCE" meta="PEER REVIEWED" tone="ink">
         <div className="grid gap-8 md:grid-cols-12 md:gap-14">
           <h2 className="display t-h2 md:col-span-5" data-reveal>
             WHAT THE
@@ -216,8 +220,8 @@ export default function SchoolsPage() {
         </div>
       </div>
 
-      {/* 04 — הכלה */}
-      <Section index="04" label="INCLUSION" meta="A DIFFERENT CHANNEL" tone="ink2">
+      {/* 05 — הכלה */}
+      <Section index="05" label="INCLUSION" meta="A DIFFERENT CHANNEL" tone="ink2">
         <div className="grid gap-8 md:grid-cols-12 md:gap-14">
           <div className="md:col-span-6">
             <h2 className="display t-h2" data-reveal>
@@ -270,8 +274,8 @@ export default function SchoolsPage() {
         </div>
       </div>
 
-      {/* 05 — מה אומרים */}
-      <Section index="05" label="WHAT THEY SAY" meta="REAL MESSAGES" tone="ink">
+      {/* 06 — מה אומרים */}
+      <Section index="06" label="WHAT THEY SAY" meta="REAL MESSAGES" tone="ink">
         <div className="grid gap-8 md:grid-cols-12 md:gap-14">
           <h2 className="display t-h2 md:col-span-6" data-reveal>
             REAL MESSAGES<span className="text-flare">.</span>
@@ -303,8 +307,8 @@ export default function SchoolsPage() {
         </div>
       </div>
 
-      {/* 06 — גפ״ן */}
-      <Section id="gefen" index="06" label="PROCUREMENT" meta="GEFEN · MOE DATABASE" tone="bone">
+      {/* 07 — גפ״ן */}
+      <Section id="gefen" index="07" label="PROCUREMENT" meta="GEFEN · MOE DATABASE" tone="bone">
         <div className="grid gap-8 md:grid-cols-12 md:gap-14">
           <div className="md:col-span-5">
             <h2 className="display t-h2 text-ink" data-reveal>
@@ -399,8 +403,8 @@ export default function SchoolsPage() {
         </div>
       </Section>
 
-      {/* 07 — איך זה מופעל */}
-      <Section index="07" label="HOW IT RUNS" meta="PROGRAM SPEC" tone="ink">
+      {/* 08 — איך זה מופעל */}
+      <Section index="08" label="HOW IT RUNS" meta="PROGRAM SPEC" tone="ink">
         <div className="grid gap-10 md:grid-cols-12 md:gap-14">
           <div className="md:col-span-6">
             <h2 className="display t-h2" data-reveal>
@@ -458,9 +462,9 @@ export default function SchoolsPage() {
         </div>
       </div>
 
-      {/* 08 — כתבות */}
+      {/* 09 — כתבות */}
       {publishedArticles.length > 0 && (
-        <Section index="08" label="ARTICLES" meta="EVERY NUMBER HAS A SOURCE" tone="ink2">
+        <Section index="09" label="ARTICLES" meta="EVERY NUMBER HAS A SOURCE" tone="ink2">
           <div className="grid gap-8 md:grid-cols-12 md:gap-14">
             <div className="md:col-span-5">
               <h2 className="display t-h2" data-reveal>
@@ -510,8 +514,8 @@ export default function SchoolsPage() {
         </div>
       </div>
 
-      {/* 09 — יצירת קשר */}
-      <Section id="school-contact" index="09" label="TALK TO US" meta="SCHOOL LEAD" tone="ink">
+      {/* 10 — יצירת קשר */}
+      <Section id="school-contact" index="10" label="TALK TO US" meta="SCHOOL LEAD" tone="ink">
         <div className="grid gap-12 md:grid-cols-12 md:gap-14">
           <div className="md:col-span-7">
             <h2 className="display t-h2" data-reveal>

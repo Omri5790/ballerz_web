@@ -84,6 +84,7 @@ export const schoolRoles = [
 ];
 
 export const schoolGoals = [
+  "סדנת ELEMENTS (היכרות)",
   "חוסן מנטלי וויסות רגשי",
   "הכלה ושילוב תלמידים מתקשים",
   "מוטיבציה ותחושת מסוגלות",
