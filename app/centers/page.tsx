@@ -30,6 +30,7 @@ export default function CentersPage() {
     <>
       <PageHero
         eyebrow="TRAINING CENTERS"
+        titleHe="אימוני כדורסל במודיעין ובירושלים"
         meta={centers.map((c) => c.cityEn).join(" · ")}
         titleEn={
           <>

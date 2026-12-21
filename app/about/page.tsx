@@ -27,6 +27,7 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="ABOUT"
+        titleHe="מי עומד מאחורי BALLERZ"
         meta="SYSTEM FIRST"
         titleEn={
           <>

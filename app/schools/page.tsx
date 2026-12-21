@@ -53,6 +53,7 @@ export default function SchoolsPage() {
 
       <PageHero
         eyebrow="ELEMENTS · FOR SCHOOLS"
+        titleHe="ELEMENTS: תכנית כדורסל חינוכית לבתי ספר"
         image="/media/standard-huddle.jpg"
         meta={gefen.listed ? "GEFEN · MOE DATABASE" : "FOR SCHOOLS"}
         titleEn={

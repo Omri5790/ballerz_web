@@ -71,10 +71,10 @@ export default function Hero() {
 
         {/* המסר המרכזי — בעברית, כי זו השפה שמוכרת */}
         <h1 className="mt-5 md:mt-7">
-          <span className="display-he t-mega-he block text-bone" data-reveal style={delay(120)}>
+          <span className="display-he t-mega-he block text-bone" data-reveal="rise" style={delay(120)}>
             אל תתאמן יותר.
           </span>
-          <span className="display-he t-mega-he block text-flare" data-reveal style={delay(240)}>
+          <span className="display-he t-mega-he block text-flare" data-reveal="rise" style={delay(240)}>
             תדע על מה לעבוד.
           </span>
         </h1>

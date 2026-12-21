@@ -26,6 +26,7 @@ export default function MethodPage() {
     <>
       <PageHero
         eyebrow="THE PROGRAM"
+        titleHe="התכנית של BALLERZ לפיתוח שחקני כדורסל"
         meta="03 CORE AREAS · 08 CHAPTERS"
         titleEn={
           <>

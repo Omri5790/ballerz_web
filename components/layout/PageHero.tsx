@@ -8,12 +8,25 @@ type Props = {
   /** תמונת רקע. בלי ערך — נשארת טקסטורת האספלט */
   image?: string | null;
   titleEn: React.ReactNode;
+  /**
+   * הכותרת הראשית (H1) בעברית, עם המילים שאנשים מחפשים.
+   * כשיש titleHe, האנגלית נשארת גדולה על המסך אבל כבר לא H1.
+   */
+  titleHe?: string;
   lead?: string;
   meta?: string;
   children?: React.ReactNode;
 };
 
-export default function PageHero({ eyebrow, image, titleEn, lead, meta, children }: Props) {
+export default function PageHero({
+  eyebrow,
+  image,
+  titleEn,
+  titleHe,
+  lead,
+  meta,
+  children,
+}: Props) {
   return (
     <section className="relative overflow-hidden bg-ink pb-16 pt-32 md:pb-24 md:pt-44">
       <div className="absolute inset-0" aria-hidden>
@@ -48,9 +61,24 @@ export default function PageHero({ eyebrow, image, titleEn, lead, meta, children
           {meta && <span className="spec spec-sm hidden text-asphalt-2 md:inline">{meta}</span>}
         </div>
 
-        <h1 className="display t-h1 max-w-5xl" data-reveal>
-          {titleEn}
-        </h1>
+        {titleHe ? (
+          <>
+            <p className="display t-h1 max-w-5xl" data-reveal="rise">
+              {titleEn}
+            </p>
+            <h1
+              className="display-he t-h2-he mt-6 max-w-3xl text-bone"
+              data-reveal="rise"
+              style={delay(80)}
+            >
+              {titleHe}
+            </h1>
+          </>
+        ) : (
+          <h1 className="display t-h1 max-w-5xl" data-reveal="rise">
+            {titleEn}
+          </h1>
+        )}
 
         {lead && (
           <p

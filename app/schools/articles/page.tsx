@@ -34,6 +34,7 @@ export default function ArticlesIndexPage() {
 
       <PageHero
         eyebrow="ARTICLES"
+        titleHe="כתבות על קשב, חוסן וכדורסל בבית הספר"
         image="/media/intent-notes.jpg"
         meta="EVERY NUMBER HAS A SOURCE"
         titleEn={

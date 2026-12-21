@@ -106,12 +106,12 @@ export default async function ArticlePage({ params }: Props) {
             </span>
           </div>
 
-          <h1 className="display t-h1 max-w-5xl" data-reveal>
+          <p className="display t-h1 max-w-5xl" data-reveal="rise">
             {a.titleEn}
-          </h1>
-          <p className="display-he t-h2-he mt-6 max-w-3xl text-bone" data-reveal style={delay(100)}>
-            {a.titleHe}
           </p>
+          <h1 className="display-he t-h2-he mt-6 max-w-3xl text-bone" data-reveal="rise" style={delay(100)}>
+            {a.titleHe}
+          </h1>
           <p
             className="body-he lead mt-6 max-w-2xl text-bone/75"
             data-reveal

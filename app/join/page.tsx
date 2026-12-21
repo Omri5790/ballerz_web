@@ -19,6 +19,7 @@ export default function JoinPage() {
     <>
       <PageHero
         eyebrow="JOIN BALLERZ"
+        titleHe="הרשמה לתכנית פיתוח שחקני כדורסל"
         meta="NO PAYMENT ON THIS PAGE"
         titleEn={
           <>
