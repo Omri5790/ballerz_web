@@ -55,7 +55,7 @@ export const articles: Article[] = [
     date: "2026-11-21",
     readingMinutes: 7,
     topicEn: "FOCUS",
-    topicHe: "קשב",
+    topicHe: "פוקוס",
     heroImage: "/media/dev-07-decision.jpg",
     titleEn: "FOCUS IS NOT A SWITCH.",
     titleHe: "למה ״תתרכז!״ לא עובד",

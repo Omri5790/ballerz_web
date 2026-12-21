@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Section";
 import { delay } from "@/lib/cn";
 
 const points = [
-  { en: "SEVEN ELEMENTS", he: "קשב, אומץ, קשיחות, תקשורת, התמדה, הרגלים, יצירתיות" },
+  { en: "SEVEN ELEMENTS", he: "פוקוס, אומץ, קשיחות, תקשורת, התמדה, הרגלים, יצירתיות" },
   { en: "INCLUSION", he: "ערוץ הצלחה לתלמידים שנחסמים בכיתה" },
   { en: "GEFEN", he: "רשומים במאגר משרד החינוך — רכישה מהסל" },
 ];

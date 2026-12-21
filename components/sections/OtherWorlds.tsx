@@ -8,7 +8,7 @@ const allWorlds = [
     eyebrow: "FOR SCHOOLS",
     titleEn: "TRAIN THE ELEMENTS",
     titleHe: "ELEMENTS — תכנית לבתי ספר",
-    body: "שבע יכולות שמתאמנות דרך כדורסל — קשב, אומץ, קשיחות, תקשורת, התמדה, הרגלים ויצירתיות. רכישה מסל גפ״ן.",
+    body: "שבע יכולות שמתאמנות דרך כדורסל — פוקוס, אומץ, קשיחות, תקשורת, התמדה, הרגלים ויצירתיות. רכישה מסל גפ״ן.",
     href: cta.schools.href,
     label: cta.schools.label,
   },

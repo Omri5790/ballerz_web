@@ -11,7 +11,7 @@ import { delay } from "@/lib/cn";
 export const metadata: Metadata = {
   title: "כתבות — חינוך, חוסן וכדורסל",
   description:
-    "כתבות של BALLERZ למנהלות, יועצות ורכזות: קשב, אומץ, התמדה והרגלים — מה המחקר באמת מראה, ומה הוא לא מראה. כל נתון עם מקור.",
+    "כתבות של BALLERZ למנהלות, יועצות ורכזות: פוקוס, אומץ, התמדה והרגלים — מה המחקר באמת מראה, ומה הוא לא מראה. כל נתון עם מקור.",
   alternates: { canonical: "/schools/articles" },
 };
 
@@ -34,7 +34,7 @@ export default function ArticlesIndexPage() {
 
       <PageHero
         eyebrow="ARTICLES"
-        titleHe="כתבות על קשב, חוסן וכדורסל בבית הספר"
+        titleHe="כתבות על פוקוס, חוסן וכדורסל בבית הספר"
         image="/media/intent-notes.jpg"
         meta="EVERY NUMBER HAS A SOURCE"
         titleEn={
@@ -44,7 +44,7 @@ export default function ArticlesIndexPage() {
             RESEARCH SAYS<span className="text-flare">.</span>
           </>
         }
-        lead="כתבות על החיבור בין כדורסל לחינוך — קשב, אומץ, התמדה והרגלים. כל נתון מגיע ממחקר עם קישור, ובכל כתבה יש גם מה שהמחקר לא מראה."
+        lead="כתבות על החיבור בין כדורסל לחינוך — פוקוס, אומץ, התמדה והרגלים. כל נתון מגיע ממחקר עם קישור, ובכל כתבה יש גם מה שהמחקר לא מראה."
       >
         <Button href="/schools" variant="bone" size="lg">
           לעמוד בתי הספר

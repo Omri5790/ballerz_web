@@ -29,7 +29,7 @@ import { cn, delay } from "@/lib/cn";
 export const metadata: Metadata = {
   title: "ELEMENTS — תכנית חינוכית לבתי ספר",
   description:
-    "ELEMENTS היא השיטה שלפיה BALLERZ עובדת בבתי ספר: קשב, אומץ, קשיחות, תקשורת, התמדה, הרגלים ויצירתיות — שבע יכולות שמתאמנות דרך כדורסל. רשומים במאגר התוכניות של משרד החינוך וניתן לרכישה מסלי גפ״ן.",
+    "ELEMENTS היא השיטה שלפיה BALLERZ עובדת בבתי ספר: פוקוס, אומץ, קשיחות, תקשורת, התמדה, הרגלים ויצירתיות — שבע יכולות שמתאמנות דרך כדורסל. רשומים במאגר התוכניות של משרד החינוך וניתן לרכישה מסלי גפ״ן.",
   alternates: { canonical: "/schools" },
 };
 
@@ -38,7 +38,7 @@ const jsonLd = {
   "@type": "Course",
   name: "BALLERZ ELEMENTS — תכנית חינוכית לבתי ספר",
   description:
-    "תכנית שנתית לבתי ספר המאמנת שבעה אלמנטים — קשב, אומץ, קשיחות, תקשורת, התמדה, הרגלים ויצירתיות — באמצעות אימון כדורסל בקבוצות קטנות.",
+    "תכנית שנתית לבתי ספר המאמנת שבעה אלמנטים — פוקוס, אומץ, קשיחות, תקשורת, התמדה, הרגלים ויצירתיות — באמצעות אימון כדורסל בקבוצות קטנות.",
   provider: { "@type": "Organization", name: "BALLERZ" },
   teaches: elements.map((e) => e.he),
   inLanguage: "he",
@@ -64,7 +64,7 @@ export default function SchoolsPage() {
             ELEMENTS<span className="text-flare">.</span>
           </>
         }
-        lead="ELEMENTS היא השיטה שלפיה BALLERZ עובדת בבתי ספר. שבע יכולות שמתאמנות דרך כדורסל — קשב, אומץ, קשיחות, תקשורת, התמדה, הרגלים ויצירתיות."
+        lead="ELEMENTS היא השיטה שלפיה BALLERZ עובדת בבתי ספר. שבע יכולות שמתאמנות דרך כדורסל — פוקוס, אומץ, קשיחות, תקשורת, התמדה, הרגלים ויצירתיות."
       >
         <div className="flex flex-wrap gap-4">
           <Button href="#school-contact" variant="flare" size="lg">
@@ -215,7 +215,7 @@ export default function SchoolsPage() {
             sizes="100vw"
           />
           <p className="body-he mt-4 max-w-2xl border-s-2 border-flare ps-4 text-sm text-asphalt-2">
-            אחד על אחד הוא הסיטואציה שבה קשב, אומץ ויצירתיות נמדדים באותה שנייה.
+            אחד על אחד הוא הסיטואציה שבה פוקוס, אומץ ויצירתיות נמדדים באותה שנייה.
           </p>
         </div>
       </div>
