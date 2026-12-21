@@ -13,6 +13,8 @@ import DrillClips from "@/components/landing/DrillClips";
 import FreeWeekForm from "@/components/landing/FreeWeekForm";
 import ShotLog from "@/components/landing/ShotLog";
 import StickyCta from "@/components/landing/StickyCta";
+import FreeWeekDeadline from "@/components/landing/FreeWeekDeadline";
+import WeekValue from "@/components/landing/WeekValue";
 
 export const metadata: Metadata = {
   title: freeWeek.meta.title,
@@ -103,6 +105,7 @@ export default function FreeWeekPage() {
             <p className="mt-3 max-w-[34rem] text-base text-bone/75 lg:max-w-[23rem]">
               {hero.fit}. {centers.map((c) => c.city).join(" ו")}.
             </p>
+            <FreeWeekDeadline className="mt-5 max-w-[34rem] lg:max-w-[23rem]" />
             <CtaLink className="mt-5 w-full sm:w-auto lg:hidden">{freeWeekCta}</CtaLink>
           </div>
 
@@ -192,6 +195,7 @@ export default function FreeWeekPage() {
               </li>
             ))}
           </ol>
+          <WeekValue tone="light" className="mt-10 max-w-3xl" />
         </div>
       </section>
 
@@ -336,6 +340,7 @@ export default function FreeWeekPage() {
               {final.title}
             </h2>
             <p className="mt-4 max-w-[30rem] text-[1.1rem] lg:text-[1.25rem]">{final.body}</p>
+            <FreeWeekDeadline className="mt-6 max-w-[30rem]" />
           </div>
           <div className="-mx-5 md:mx-0 lg:order-first">
             <FreeWeekForm id="start-2" />

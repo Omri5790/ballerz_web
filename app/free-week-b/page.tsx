@@ -12,6 +12,7 @@ import CtaLink from "@/components/landing/CtaLink";
 import DrillClips from "@/components/landing/DrillClips";
 import FreeWeekForm from "@/components/landing/FreeWeekForm";
 import MetaPixel from "@/components/landing/MetaPixel";
+import FreeWeekDeadline from "@/components/landing/FreeWeekDeadline";
 import StickyCta from "@/components/landing/StickyCta";
 
 /** גרסת מבחן: לא נכנסת לגוגל, כדי לא להתחרות בגרסה הראשית */
@@ -81,6 +82,7 @@ export default function FreeWeekLetterPage() {
             <p className="mt-4 text-base leading-normal text-ink/75">
               {hero.fit}. {centers.map((c) => c.city).join(" ו")}.
             </p>
+            <FreeWeekDeadline tone="light" className="mt-5 max-w-[32rem]" />
           </div>
         </div>
       </section>
@@ -165,6 +167,7 @@ export default function FreeWeekLetterPage() {
                   <dt>
                     <span className="block text-[1.15rem] font-bold leading-snug">{it.name}</span>
                     <span className="mt-0.5 block text-base leading-snug text-ink/75">{it.detail}</span>
+                    {"usual" in it && <span className="mt-1 block text-[0.9rem] leading-snug text-ink/55">{it.usual}</span>}
                   </dt>
                   <dd className="text-[1.15rem] font-bold leading-snug">{it.price}</dd>
                 </div>
@@ -242,6 +245,7 @@ export default function FreeWeekLetterPage() {
                 </li>
               ))}
             </ol>
+            <FreeWeekDeadline className="mt-6 max-w-[30rem]" />
             <p className="mt-8 hidden max-w-[30rem] border-t border-bone/50 pt-6 lg:block">{final.ps}</p>
           </div>
           <div className="-mx-5 md:mx-0">

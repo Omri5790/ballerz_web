@@ -1,7 +1,6 @@
 import Section from "@/components/ui/Section";
 import MediaSlot from "@/components/ui/MediaSlot";
 import { intentPillars } from "@/data/system";
-import { PlayDiagram, MeasureBar } from "@/components/ui/CourtArt";
 import { delay } from "@/lib/cn";
 
 export default function Intent({ index = "11" }: { index?: string }) {
@@ -29,15 +28,6 @@ export default function Intent({ index = "11" }: { index?: string }) {
               ratio="4/5"
               sizes="(max-width: 768px) 100vw, 32vw"
             />
-          </div>
-
-          <div className="mt-px border border-asphalt/40 bg-ink p-5" data-reveal style={delay(200)}>
-            <div className="flex items-center justify-between border-b border-asphalt/30 pb-3">
-              <span className="spec spec-sm text-asphalt-2">TRAINING DESIGN</span>
-              <span className="spec spec-sm text-flare">FIG. 01</span>
-            </div>
-            <PlayDiagram className="mt-4 h-auto w-full text-asphalt-2" />
-            <MeasureBar className="mt-4 text-asphalt/60" />
           </div>
         </div>
 
