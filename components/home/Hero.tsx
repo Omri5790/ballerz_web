@@ -54,7 +54,7 @@ export default function Hero() {
         <div className="flex items-center gap-4 text-asphalt-2">
           <span className="spec spec-sm">EST {site.since}</span>
           <span className="h-px w-12 bg-asphalt/50" />
-          <span className="spec spec-sm">GRADE 7 &amp; UP</span>
+          <span className="spec spec-sm">GRADE 5 &amp; UP</span>
           <span className="h-px flex-1 bg-asphalt/30" />
           <span className="spec spec-sm">
             {centers.map((c) => c.cityEn).join(" · ")}
