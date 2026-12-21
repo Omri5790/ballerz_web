@@ -83,7 +83,7 @@ export default function Players() {
           />
           <div className="mt-px grid grid-cols-2 gap-px bg-ink/15">
             <MediaSlot slot="SMALL GROUP TRAINING · 1:1" src="/media/player-group.jpg" alt="אימון בקבוצה קטנה" index="P2" ratio="1/1" sizes="20vw" />
-            <MediaSlot slot="MONTHLY TOURNAMENT · 1:1" src="/media/player-reps.jpg" alt="שחקנים ממתינים לתור באימון" index="P3" ratio="1/1" sizes="20vw" />
+            <MediaSlot slot="1V1 REPS · 1:1" src="/media/player-reps.jpg" alt="שחקנים ממתינים לתור באימון" index="P3" ratio="1/1" sizes="20vw" />
           </div>
         </div>
       </div>

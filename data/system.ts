@@ -30,8 +30,8 @@ export const systemLoop: SystemStage[] = [
     index: "03",
     en: "COMPETE",
     he: "תחרות",
-    body: "טורניר חודשי וסיטואציות תחרותיות. לחץ הוא חלק מהתכנית.",
-    spec: "MONTHLY · 1V1 / GAMES",
+    body: "1 על 1 ומשחקים קטנים בכל אימון. לחץ הוא חלק מהתכנית.",
+    spec: "1V1 / SMALL GAMES",
   },
   {
     index: "04",
@@ -84,7 +84,6 @@ export const playerValue: { en: string; he: string; note?: string }[] = [
   { en: "SMALL GROUPS", he: "עבודה בקבוצות קטנות" },
   { en: "INDEPENDENT PLAN", he: "תכנית עבודה עצמאית" },
   { en: "WEEKLY TRACKING", he: "מעקב שבועי ומדידות" },
-  { en: "MONTHLY TOURNAMENT", he: "טורניר חודשי" },
   { en: "COMMUNITY", he: "קהילת BALLERZ" },
   { en: "CAMP DISCOUNT", he: "20% הנחה על מחנות BALLERZ" },
 ];

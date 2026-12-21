@@ -52,18 +52,12 @@ export const offerStack: OfferItem[] = [
   },
   {
     index: "07",
-    en: "MONTHLY TOURNAMENT",
-    he: "טורניר חודשי",
-    line: "תחרות קבועה מול שחקני BALLERZ. חלק מהחברות.",
-  },
-  {
-    index: "08",
     en: "BALLERZ COMMUNITY",
     he: "קהילת BALLERZ",
     line: "קבוצה של שחקנים שהנורמה שלהם היא לעבוד.",
   },
   {
-    index: "09",
+    index: "08",
     en: "20% OFF BALLERZ CAMPS",
     he: "20% הנחה על מחנות BALLERZ",
     line: "לכל חברי התכנית, לאורך כל השנה.",
@@ -84,7 +78,6 @@ export const membership = {
     "תכנית עבודה עצמאית",
     "מעקב שבועי",
     "מדידות והערכת התקדמות",
-    "טורניר חודשי",
     "קהילת BALLERZ",
     "20% הנחה על מחנות BALLERZ",
   ],

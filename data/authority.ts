@@ -30,15 +30,15 @@ export const authority: AuthorityItem[] = [
   {
     id: "pro",
     value: "PRO",
-    he: "עבודה אישית עם שחקני ליגת העל ושחקן יורוליג",
-    en: "PREMIER LEAGUE · EUROLEAGUE",
+    he: "עבודה אישית עם שחקני נבחרת ישראל, שחקני ליגת העל ושחקן יורוליג",
+    en: "ISRAEL NT · PREMIER LEAGUE · EUROLEAGUE",
     verified: true,
   },
   {
-    id: "maccabi",
-    value: "PRO STAFF",
-    he: "עוזר מאמן ואנליסט במכבי מעלה אדומים",
-    en: "ASSISTANT COACH · ANALYST",
+    id: "senior",
+    value: "SENIOR",
+    he: "עבר באימון קבוצות בוגרים",
+    en: "SENIOR TEAM COACHING",
     verified: true,
   },
   {
