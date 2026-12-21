@@ -10,6 +10,8 @@ import Membership from "@/components/home/Membership";
 import Proof from "@/components/home/Proof";
 import Faq from "@/components/sections/Faq";
 import FounderStrip from "@/components/home/FounderStrip";
+import AuthorityStrip from "@/components/home/AuthorityStrip";
+import AppShowcase from "@/components/sections/AppShowcase";
 import FinalCta from "@/components/sections/FinalCta";
 import OtherWorlds from "@/components/sections/OtherWorlds";
 import Ticker from "@/components/ui/Ticker";
@@ -20,18 +22,18 @@ import { faq } from "@/data/faq";
 export const metadata: Metadata = {
   title: "BALLERZ — אקדמיית כדורסל ופיתוח שחקנים | מודיעין וירושלים",
   description:
-    "אל תתאמן יותר — תדע על מה לעבוד. BALLERZ היא תכנית פיתוח שחקני כדורסל מכיתה ז׳ ומעלה: אימון שבועי, עבודה עצמאית, מעקב ומדידה וקהילה. מרכזים במודיעין ובירושלים.",
+    "מועדון לפיתוח שחקני כדורסל מכיתה ז׳ ומעלה במודיעין ובירושלים. אבחון, תוכנית שבועית באפליקציה, אימון בקבוצה קטנה ומדידה מול נקודת הפתיחה.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "BALLERZ — אל תתאמן יותר. תדע על מה לעבוד.",
+    title: "BALLERZ: דקות לא מקבלים. דקות מרוויחים.",
     description:
-      "תכנית פיתוח שחקני כדורסל מכיתה ז׳ ומעלה. אימון שבועי, עבודה עצמאית, מעקב וקהילה. מודיעין וירושלים.",
+      "מועדון לפיתוח שחקני כדורסל מכיתה ז׳ ומעלה. אבחון, תוכנית שבועית באפליקציה, אימון בקבוצה קטנה ומדידה. מודיעין וירושלים.",
     url: site.url,
   },
 };
 
 const tickerA = [
-  "DON'T JUST TRAIN MORE",
+  "EARN THE MINUTES",
   "KNOW WHAT TO WORK ON",
   "PLAYER DEVELOPMENT",
   "DO THE WORK",
@@ -39,11 +41,11 @@ const tickerA = [
 ];
 
 const tickerB = [
-  "PROVE IT",
-  "EARN TRUST",
-  "MAKE AN IMPACT",
-  "CONTROL THE GAME",
-  "THE WORK SHOWS",
+  "BENCH",
+  "ROTATION",
+  "6TH MAN",
+  "STARTER",
+  "LEADER",
 ];
 
 const orgJsonLd = {
@@ -82,17 +84,19 @@ export default function HomePage() {
       />
 
       {/* 01 */} <Hero />
+      <AuthorityStrip />
       <Ticker items={tickerA} tone="flare" />
-      {/* 02 */} <Centers index="02" />
-      {/* 03 */} <WhatIsBallerz />
-      {/* 04 */} <PlayerPath />
-      {/* 05 */} <WhatYouGet index="05" />
-      {/* 06 */} <Community index="06" />
+      {/* 02 */} <WhatIsBallerz index="02" />
+      {/* 03 */} <PlayerPath index="03" />
+      {/* 04 */} <AppShowcase index="04" />
+      {/* 05 */} <Proof index="05" />
+      {/* 06 */} <FounderStrip index="06" />
       {/* 07 */} <Parents index="07" />
-      {/* 08 */} <Membership index="08" />
-      {/* 09 */} <Proof index="09" />
-      {/* 10 */} <Faq index="10" />
-      {/* 11 */} <FounderStrip index="11" />
+      {/* 08 */} <WhatYouGet index="08" />
+      {/* 09 */} <Membership index="09" />
+      {/* 10 */} <Community index="10" />
+      {/* 11 */} <Centers index="11" />
+      {/* 12 */} <Faq index="12" />
       <Ticker items={tickerB} tone="ink" reverse />
       <FinalCta />
       <OtherWorlds />

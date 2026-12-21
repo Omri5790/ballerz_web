@@ -69,19 +69,22 @@ export default function Hero() {
           <span className="spec text-flare">PLAYER DEVELOPMENT SYSTEM</span>
         </div>
 
-        {/* המסר המרכזי — בעברית, כי זו השפה שמוכרת */}
+        {/* המסר המרכזי: הכאב של השחקן, בעברית. השורה הקטנה נותנת לגוגל את מילות החיפוש */}
         <h1 className="mt-5 md:mt-7">
+          <span className="label-he mb-4 block text-asphalt-2 md:mb-6" data-reveal="rise" style={delay(80)}>
+            מועדון לפיתוח שחקני כדורסל · {centers.map((c) => c.city).join(" ו")}
+          </span>
           <span className="display-he t-mega-he block text-bone" data-reveal="rise" style={delay(120)}>
-            אל תתאמן יותר.
+            דקות לא מקבלים.
           </span>
           <span className="display-he t-mega-he block text-flare" data-reveal="rise" style={delay(240)}>
-            תדע על מה לעבוד.
+            דקות מרוויחים.
           </span>
         </h1>
 
         <p className="mt-5 md:mt-7" data-reveal style={delay(360)}>
           <span className="display display-wide inline-block text-[0.95rem] leading-[1.15] text-asphalt-2 sm:text-[1.2rem] md:text-[1.6rem]">
-            KNOW WHERE YOU ARE. KNOW WHAT COMES NEXT.
+            EARN THE TRUST. EARN THE MINUTES.
           </span>
         </p>
 
@@ -91,29 +94,29 @@ export default function Hero() {
             data-reveal
             style={delay(440)}
           >
-            BALLERZ היא תכנית פיתוח שחקנים לכדורסלנים שרוצים לעלות שלב — אימון מקצועי,
-            עבודה עצמאית, מעקב וקהילה.
+            המאמן מכניס למשחק שחקן שהוא סומך עליו. ב-BALLERZ בונים את האמון הזה: מאבחנים
+            מה עוצר אותך, נותנים תוכנית לשבוע באפליקציה, ובודקים שהיא עוברת מהאימון למשחק.
             <span className="mt-2 block text-asphalt-2">
-              מכיתה ז׳ ומעלה · {centers.map((c) => c.city).join(" · ")}
+              מכיתה ז׳ ומעלה · לשחקנים שכבר משחקים בקבוצה
             </span>
           </p>
 
-          {/* CTA — ראשי: Combine. משני: מרכזים */}
+          {/* שני מסלולים: הורה (ראשי, הוא משלם) ושחקן */}
           <div
             className="flex w-full flex-col gap-px bg-asphalt/40 sm:w-fit sm:flex-row lg:col-span-6 lg:ms-auto"
             data-reveal
             style={delay(560)}
           >
             <Link
-              href={cta.combine.href}
+              href={cta.forParents.href}
               className="group relative flex min-w-0 items-center justify-between gap-5 overflow-hidden bg-flare px-5 py-5 sm:min-w-[15rem] md:px-6"
             >
               <span className="relative z-10 min-w-0">
                 <span className="spec block text-ink/60 transition-colors duration-500 group-hover:text-flare">
-                  STEP 01
+                  {cta.forParents.sub}
                 </span>
                 <span className="mt-1.5 block text-[0.95rem] font-medium text-ink transition-colors duration-500 group-hover:text-bone">
-                  {cta.combine.label}
+                  {cta.forParents.label}
                 </span>
               </span>
               <span
@@ -124,15 +127,15 @@ export default function Hero() {
             </Link>
 
             <Link
-              href={cta.centers.href}
+              href={cta.forPlayers.href}
               className="group relative flex min-w-0 items-center justify-between gap-5 overflow-hidden bg-ink-2 px-5 py-5 sm:min-w-[15rem] md:px-6"
             >
               <span className="relative z-10 min-w-0">
                 <span className="spec block text-asphalt-2 transition-colors duration-500 group-hover:text-ink/60">
-                  CENTERS
+                  {cta.forPlayers.sub}
                 </span>
                 <span className="mt-1.5 block text-[0.95rem] text-bone transition-colors duration-500 group-hover:text-ink">
-                  {cta.centers.label}
+                  {cta.forPlayers.label}
                 </span>
               </span>
               <span

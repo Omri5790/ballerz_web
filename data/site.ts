@@ -120,6 +120,9 @@ export const cta = {
   clubsShort: { label: "דברו איתנו", href: "/clubs/contact" },
   schools: { label: "לעמוד בתי הספר", href: "/schools" },
   players: { label: "לשחקנים ולהורים", href: "/join" },
+  /** שני המסלולים ב-Hero: הורה ושחקן */
+  forParents: { label: "אני הורה", sub: "איך זה עובד", href: "/parents" },
+  forPlayers: { label: "אני שחקן", sub: "שבוע ניסיון", href: "/free-week" },
 } as const;
 
 /** קישור וואטסאפ ישיר — לשימוש ב-CTA משניים */

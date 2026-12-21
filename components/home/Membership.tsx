@@ -8,13 +8,13 @@ import { delay } from "@/lib/cn";
 
 export default function Membership({ index = "11" }: { index?: string }) {
   return (
-    <Section id="membership" index={index} label="MEMBERSHIP" meta="ONE PLAN" tone="bone">
+    <Section id="membership" index={index} label="MEMBERSHIP" meta="ONE CLUB" tone="bone">
       <div className="grid gap-10 md:grid-cols-12 md:gap-14">
         <div className="md:col-span-5">
           <h2 className="display t-h2 text-ink" data-reveal>
             BALLERZ
             <br />
-            ANNUAL
+            CLUB
             <br />
             <span className="text-flare">MEMBERSHIP.</span>
           </h2>

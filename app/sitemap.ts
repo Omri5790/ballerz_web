@@ -7,7 +7,8 @@ import { publishedArticles } from "@/data/articles";
  * לא משתמשים בזמן הבנייה, כי אז כל עדכון באתר נראה לגוגל כאילו כל העמודים השתנו.
  */
 const allRoutes = [
-  { path: "/", priority: 1, updated: "2026-12-15" },
+  { path: "/", priority: 1, updated: "2026-12-21" },
+  { path: "/parents", priority: 0.9, updated: "2026-12-21" },
   { path: "/combine", priority: 0.95, updated: "2026-11-24" },
   { path: "/free-week", priority: 0.95, updated: "2026-12-15" },
   { path: "/centers", priority: 0.9, updated: "2026-12-21" },

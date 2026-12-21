@@ -6,9 +6,9 @@ import { whatIsBallerz } from "@/data/system";
 import { cta } from "@/data/site";
 import { delay } from "@/lib/cn";
 
-export default function WhatIsBallerz() {
+export default function WhatIsBallerz({ index = "02" }: { index?: string }) {
   return (
-    <Section id="what" index="03" label="WHAT IS BALLERZ" meta="THE LAYER THAT WAS MISSING">
+    <Section id="what" index={index} label="WHAT IS BALLERZ" meta="THE LAYER THAT WAS MISSING">
       <PlayDiagram className="pointer-events-none absolute -top-6 end-0 hidden h-64 w-auto text-asphalt/20 lg:block" />
 
       <div className="grid gap-9 md:grid-cols-12 md:gap-14">

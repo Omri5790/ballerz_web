@@ -4,57 +4,52 @@ import MediaSlot from "@/components/ui/MediaSlot";
 import { founder } from "@/data/founder";
 import { delay } from "@/lib/cn";
 
-/** סקשן קצר בכוונה. עמרי הוא שכבת credibility — לא הגיבור. */
+/**
+ * THE COACH: מי עומד מאחורי השיטה.
+ * במועדון מקומי ההורה קונה קודם כל את המאמן, ולכן זה סקשן מלא עם תמונה גדולה.
+ */
 export default function FounderStrip({ index = "14" }: { index?: string }) {
   return (
-    <Section id="founder" index={index} label="BEHIND THE SYSTEM" meta="CREDIBILITY" tone="ink">
-      <div className="grid gap-8 md:grid-cols-12 md:gap-12">
-        <div className="md:col-span-3" data-reveal>
+    <Section id="founder" index={index} label="THE COACH" meta="BEHIND THE METHOD" tone="ink">
+      <div className="grid gap-10 md:grid-cols-12 md:gap-14">
+        <div className="md:col-span-5" data-reveal>
           <MediaSlot
-            slot="FOUNDER PORTRAIT · B/W · ON COURT · 3:4"
+            slot="FOUNDER PORTRAIT · B/W · ON COURT · 4:5"
             src={founder.portrait}
-            alt={founder.nameHe}
+            alt={`${founder.nameHe} מדגים תרגיל באימון`}
             index="F1"
-            ratio="3/4"
-            sizes="(max-width: 768px) 100vw, 22vw"
+            ratio="4/5"
+            sizes="(max-width: 768px) 100vw, 40vw"
           />
         </div>
 
-        <div className="md:col-span-9 md:pt-2" data-reveal style={delay(120)}>
+        <div className="md:col-span-7 md:pt-2" data-reveal style={delay(120)}>
           <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
-            <h2 className="display text-[2rem] leading-none text-bone md:text-[2.8rem]">
+            <p className="display text-[2rem] leading-none text-bone md:text-[2.8rem]">
               {founder.nameEn}
-            </h2>
+            </p>
             <span className="spec text-flare">{founder.role}</span>
           </div>
-          <p className="body-he mt-1 text-sm text-asphalt-2">{founder.nameHe}</p>
 
-          <p className="body-he mt-6 max-w-2xl text-[1.02rem] text-bone/80">
-            {founder.statement}
-          </p>
+          <h2 className="display-he t-h2-he mt-6 max-w-2xl text-bone">{founder.headline}</h2>
 
-          <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t border-asphalt/30 pt-6">
-            {founder.credentials.map((c) => (
-              <li key={c.en} className="flex items-baseline gap-2">
-                <span className="h-1.5 w-1.5 shrink-0 bg-flare" aria-hidden />
-                <span className="spec spec-sm text-bone/80">{c.en}</span>
-              </li>
+          <div className="body-he mt-6 max-w-2xl space-y-4 text-[1.02rem] text-bone/80">
+            {founder.story.map((p) => (
+              <p key={p}>{p}</p>
             ))}
-          </ul>
+          </div>
 
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {founder.expertise.map((e) => (
-              <li
-                key={e.en}
-                className="border border-asphalt/40 px-3 py-2 text-[0.78rem] text-asphalt-2"
-              >
-                {e.he}
+          <ul className="mt-9 grid gap-px bg-asphalt/30 sm:grid-cols-2">
+            {founder.credentials.map((c, i) => (
+              <li key={c.en} className="bg-ink p-5" data-reveal style={delay(60 * i)}>
+                <span className="spec spec-sm text-flare">{c.en}</span>
+                <span className="body-he mt-2 block text-[0.95rem] text-bone">{c.he}</span>
               </li>
             ))}
           </ul>
 
           <Link href="/about" className="link-flare mt-8 inline-block text-sm text-bone">
-            עוד על BALLERZ ועל מי שבנה אותה
+            עוד על BALLERZ ועל השיטה
           </Link>
         </div>
       </div>

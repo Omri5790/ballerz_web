@@ -1,5 +1,6 @@
 /**
- * ההצעה — מה מקבלים בחברות
+ * ההצעה: מה מקבלים בחברות
+ * המחיר (380 ₪ לחודש ועוד 120 ₪ לאימון לחברים חדשים, הוחלט 2026-12-15) לא מוצג באתר, אלא בשיחה.
  * ---------------------------------------------------------------
  * ⚠️ מחירים לא מוצגים באתר במכוון. המחיר נמסר בשיחה אישית.
  * אם בעתיד תרצה להציג מחיר — להוסיף שדה כאן ולהציג אותו ב-Membership.tsx.
@@ -15,48 +16,54 @@ export type OfferItem = {
 export const offerStack: OfferItem[] = [
   {
     index: "01",
+    en: "THE BALLERZ APP",
+    he: "האפליקציה של BALLERZ",
+    line: "התוכנית השבועית, המשימות מהמאמן, רישום זריקות ומבדקים. הכול במקום אחד.",
+  },
+  {
+    index: "02",
     en: "PLAYER MAP + ENTRY ASSESSMENT",
     he: "Player Map ואבחון פתיחה",
     line: "איפה אתה היום, מה הפער, ומה הפוקוס הראשון.",
   },
   {
-    index: "02",
+    index: "03",
     en: "WEEKLY PLAYER DEVELOPMENT SESSION",
     he: "אימון Player Development שבועי",
     line: "קבוצה קטנה, פוקוס אחד, הרבה נגיעות.",
   },
   {
-    index: "03",
+    index: "04",
     en: "INDEPENDENT WORK PLAN",
     he: "תכנית עבודה עצמאית",
     line: "מה לעשות בין האימונים — כתוב, לא בעל פה.",
   },
   {
-    index: "04",
+    index: "05",
     en: "WEEKLY TRACKING",
     he: "מעקב שבועי",
     line: "עבודה, נוכחות וביצוע — נמדדים ונראים.",
   },
   {
-    index: "05",
+    index: "06",
     en: "MEASUREMENTS & PROGRESS REVIEW",
     he: "מדידות והערכת התקדמות",
     line: "נקודות בדיקה במהלך השנה, מול ה-Baseline.",
   },
   {
-    index: "06",
+    index: "07",
     en: "MONTHLY TOURNAMENT",
     he: "טורניר חודשי",
     line: "תחרות קבועה מול שחקני BALLERZ. חלק מהחברות.",
   },
   {
-    index: "07",
+    index: "08",
     en: "BALLERZ COMMUNITY",
     he: "קהילת BALLERZ",
     line: "קבוצה של שחקנים שהנורמה שלהם היא לעבוד.",
   },
   {
-    index: "08",
+    index: "09",
     en: "20% OFF BALLERZ CAMPS",
     he: "20% הנחה על מחנות BALLERZ",
     line: "לכל חברי התכנית, לאורך כל השנה.",
@@ -64,13 +71,14 @@ export const offerStack: OfferItem[] = [
 ];
 
 export const membership = {
-  titleEn: "BALLERZ ANNUAL MEMBERSHIP",
-  titleHe: "חברות שנתית",
-  terms: "שנה שלמה · תכנית אחת",
+  titleEn: "BALLERZ CLUB MEMBERSHIP",
+  titleHe: "חברות במועדון",
+  terms: "מנוי חודשי · אפליקציה וליווי",
 
-  lead: "תכנית אחת, שנה שלמה. בלי חבילות, בלי שדרוגים ובלי להוציא חלקים מהתהליך ולמכור אותם בנפרד.",
+  lead: "כל מה שעושים ב-BALLERZ עובר דרך המועדון. החברות כוללת את האפליקציה והליווי, והאימונים בקבוצה הקטנה נוספים עליה.",
 
   includes: [
+    "האפליקציה של BALLERZ: תוכנית שבועית ומעקב",
     "אימון Player Development שבועי",
     "Player Map ואבחון פתיחה",
     "תכנית עבודה עצמאית",
@@ -88,7 +96,8 @@ export const membership = {
 
 /** Add-on — מוצג רק אם enabled */
 export const personalAddOn = {
-  enabled: true,
+  /** כבוי: אימונים ועבודה אישית לא משווקים (CLAUDE.md של Ballerz, PERSONAL.md) */
+  enabled: false,
   titleEn: "BALLERZ PERSONAL",
   titleHe: "עבודה אישית",
   lead: "Add-on למי שרוצה ללכת צעד אחד קדימה.",

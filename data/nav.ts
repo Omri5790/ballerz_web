@@ -13,7 +13,7 @@ export type NavItem = {
 export const primaryNav: NavItem[] = [
   { label: "מרכזים", labelEn: "CENTERS", href: "/centers" },
   { label: "התכנית", labelEn: "PROGRAM", href: "/method" },
-  { label: "להורים", labelEn: "PARENTS", href: "/#parents" },
+  { label: "להורים", labelEn: "PARENTS", href: "/parents" },
   { label: "בתי ספר", labelEn: "SCHOOLS", href: "/schools" },
   { label: "אודות", labelEn: "ABOUT", href: "/about" },
 ];
@@ -22,7 +22,7 @@ export const footerNav: NavItem[] = [
   { label: "מרכזים", labelEn: "CENTERS", href: "/centers" },
   { label: "התכנית המקצועית", labelEn: "PROGRAM", href: "/method" },
   { label: "קהילה", labelEn: "COMMUNITY", href: "/#community" },
-  { label: "להורים", labelEn: "PARENTS", href: "/#parents" },
+  { label: "להורים", labelEn: "PARENTS", href: "/parents" },
   { label: "החברות", labelEn: "MEMBERSHIP", href: "/#membership" },
   { label: "שאלות ותשובות", labelEn: "FAQ", href: "/#faq" },
   { label: "הרשמה", labelEn: "JOIN", href: "/join" },

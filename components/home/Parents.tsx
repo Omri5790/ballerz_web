@@ -41,11 +41,11 @@ export default function Parents({ index = "09" }: { index?: string }) {
           </div>
 
           <div className="mt-9 flex flex-wrap gap-4" data-reveal>
-            <Button href={cta.combine.href} variant="flare" size="lg">
-              {cta.combine.label}
+            <Button href={cta.forParents.href} variant="flare" size="lg">
+              כל מה שהורים צריכים לדעת
             </Button>
-            <Button href="#faq" variant="bone" size="lg">
-              שאלות ותשובות
+            <Button href={cta.join.href} variant="bone" size="lg">
+              {cta.join.label}
             </Button>
           </div>
         </div>

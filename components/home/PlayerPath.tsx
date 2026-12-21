@@ -8,9 +8,9 @@ import { delay } from "@/lib/cn";
  * PLAYER PATH — סולם, לא כרטיסים.
  * כל שלב רחב יותר מהקודם: המפה נבנית מלמטה למעלה.
  */
-export default function PlayerPath() {
+export default function PlayerPath({ index = "03" }: { index?: string }) {
   return (
-    <Section id="path" index="04" label={playerPathCopy.eyebrow} meta="A MAP — NOT A LABEL" tone="bone">
+    <Section id="path" index={index} label={playerPathCopy.eyebrow} meta="A MAP — NOT A LABEL" tone="bone">
       <div className="grid gap-8 md:grid-cols-12 md:gap-14">
         <div className="md:col-span-7">
           <h2 className="display t-h1 text-ink" data-reveal>
@@ -32,7 +32,7 @@ export default function PlayerPath() {
       <ol className="mt-12 md:mt-16">
         {playerPath.map((s, i) => {
           // הרוחב גדל עם השלב — הסולם נראה כמו סולם
-          const widths = ["sm:w-[76%]", "sm:w-[84%]", "sm:w-[92%]", "sm:w-full"];
+          const widths = ["sm:w-[72%]", "sm:w-[79%]", "sm:w-[86%]", "sm:w-[93%]", "sm:w-full"];
           return (
             <li
               key={s.index}
