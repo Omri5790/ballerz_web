@@ -20,6 +20,7 @@ export const parentArticles: Article[] = [
     slug: "training-a-lot-not-improving",
     published: true,
     date: "2026-12-21",
+    updated: "2026-12-21",
     readingMinutes: 6,
     topicEn: "FOR PARENTS",
     topicHe: "להורים",

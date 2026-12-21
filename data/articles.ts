@@ -30,6 +30,8 @@ export type Article = {
   published: boolean;
   /** ISO — משמש לסדר התצוגה ול-JSON-LD */
   date: string;
+  /** ISO. מתי התוכן שונה בפועל. מעדכנים בכל שינוי (dateModified ו-sitemap) */
+  updated?: string;
   readingMinutes: number;
   topicEn: string;
   topicHe: string;

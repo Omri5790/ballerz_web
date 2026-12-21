@@ -31,6 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: a.dek,
       url: site.url + "/articles/" + a.slug,
       publishedTime: a.date,
+      modifiedTime: a.updated ?? a.date,
+      images: a.heroImage ? [{ url: site.url + a.heroImage }] : undefined,
     },
   };
 }
@@ -55,6 +57,9 @@ export default async function ArticlePage({ params }: Props) {
     description: a.dek,
     inLanguage: "he",
     datePublished: a.date,
+    dateModified: a.updated ?? a.date,
+    image: a.heroImage ? [site.url + a.heroImage] : undefined,
+    // מחבר: Organization עד שעמרי קורא ומאשר את המאמר. אחרי אישור אפשר Person (עמרי ליברטי, url ל-/about) עם קו מחבר גלוי
     author: { "@type": "Organization", name: site.name },
     publisher: { "@type": "Organization", name: site.name },
     mainEntityOfPage: site.url + "/articles/" + a.slug,

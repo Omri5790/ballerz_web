@@ -47,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const parentArticleRoutes: MetadataRoute.Sitemap = publishedParentArticles.map((a) => ({
     url: `${site.url}/articles/${a.slug}`,
-    lastModified: new Date(a.date),
+    lastModified: new Date(a.updated ?? a.date),
     changeFrequency: "yearly",
     priority: 0.7,
   }));
