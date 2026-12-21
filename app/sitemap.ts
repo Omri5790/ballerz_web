@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site, features } from "@/data/site";
 import { publishedArticles } from "@/data/articles";
+import { publishedParentArticles } from "@/data/parentArticles";
 
 /**
  * updated: מתי התוכן של העמוד השתנה באמת. מעדכנים ידנית כשמשנים עמוד.
@@ -9,6 +10,7 @@ import { publishedArticles } from "@/data/articles";
 const allRoutes = [
   { path: "/", priority: 1, updated: "2026-12-21" },
   { path: "/parents", priority: 0.9, updated: "2026-12-21" },
+  { path: "/articles", priority: 0.8, updated: "2026-12-21" },
   { path: "/combine", priority: 0.95, updated: "2026-11-24" },
   { path: "/free-week", priority: 0.95, updated: "2026-12-15" },
   { path: "/centers", priority: 0.9, updated: "2026-12-21" },
@@ -43,5 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.65,
   }));
 
-  return [...staticRoutes, ...articleRoutes];
+  const parentArticleRoutes: MetadataRoute.Sitemap = publishedParentArticles.map((a) => ({
+    url: `${site.url}/articles/${a.slug}`,
+    lastModified: new Date(a.date),
+    changeFrequency: "yearly",
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...articleRoutes, ...parentArticleRoutes];
 }

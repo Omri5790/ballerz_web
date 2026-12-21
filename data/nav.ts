@@ -24,6 +24,7 @@ export const footerNav: NavItem[] = [
   { label: "קהילה", labelEn: "COMMUNITY", href: "/#community" },
   { label: "להורים", labelEn: "PARENTS", href: "/parents" },
   { label: "החברות", labelEn: "MEMBERSHIP", href: "/#membership" },
+  { label: "מאמרים להורים", labelEn: "ARTICLES", href: "/articles" },
   { label: "שאלות ותשובות", labelEn: "FAQ", href: "/#faq" },
   { label: "הרשמה", labelEn: "JOIN", href: "/join" },
 ];
@@ -31,7 +32,7 @@ export const footerNav: NavItem[] = [
 /** עולמות נוספים — מופיעים בפוטר בעמודה נפרדת */
 const allPartnerNav: NavItem[] = [
   { label: "בתי ספר", labelEn: "SCHOOLS", href: "/schools" },
-  { label: "כתבות", labelEn: "ARTICLES", href: "/schools/articles" },
+  { label: "כתבות לבתי ספר", labelEn: "SCHOOL ARTICLES", href: "/schools/articles" },
   { label: "מועדונים", labelEn: "CLUBS", href: "/clubs" },
   { label: "צור קשר — מועדונים", labelEn: "CLUB CONTACT", href: "/clubs/contact" },
   { label: "צור קשר — בתי ספר", labelEn: "SCHOOL CONTACT", href: "/schools#school-contact" },

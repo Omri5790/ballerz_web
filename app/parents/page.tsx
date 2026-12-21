@@ -8,6 +8,7 @@ import Testimonials from "@/components/sections/Testimonials";
 import FounderStrip from "@/components/home/FounderStrip";
 import Faq from "@/components/sections/Faq";
 import FinalCta from "@/components/sections/FinalCta";
+import ArticlesTeaser from "@/components/sections/ArticlesTeaser";
 import { parentsPage, parentPains, parentSteps, parentFit } from "@/data/parentsPage";
 import { parents } from "@/data/community";
 import { cta } from "@/data/site";
@@ -159,6 +160,9 @@ export default function ParentsPage() {
 
       {/* 07: שאלות */}
       <Faq index="07" />
+
+      {/* 08: מאמרים */}
+      <ArticlesTeaser index="08" />
 
       <FinalCta />
     </>
