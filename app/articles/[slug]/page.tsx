@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: "article",
       title: a.titleHe + " — " + site.name,
+      authors: a.author ? [a.author.name] : undefined,
       description: a.dek,
       url: site.url + "/articles/" + a.slug,
       publishedTime: a.date,
@@ -59,8 +60,10 @@ export default async function ArticlePage({ params }: Props) {
     datePublished: a.date,
     dateModified: a.updated ?? a.date,
     image: a.heroImage ? [site.url + a.heroImage] : undefined,
-    // מחבר: Organization עד שעמרי קורא ומאשר את המאמר. אחרי אישור אפשר Person (עמרי ליברטי, url ל-/about) עם קו מחבר גלוי
-    author: { "@type": "Organization", name: site.name },
+    // מחבר: Person רק כשהמאמר אושר על ידי הכותב (שדה author). אחרת Organization
+    author: a.author
+      ? { "@type": "Person", name: a.author.name, url: site.url + a.author.url }
+      : { "@type": "Organization", name: site.name },
     publisher: { "@type": "Organization", name: site.name },
     mainEntityOfPage: site.url + "/articles/" + a.slug,
     citation: a.sources.map((s) => s.url),
@@ -124,6 +127,18 @@ export default async function ArticlePage({ params }: Props) {
           >
             {a.dek}
           </p>
+          {a.author && (
+            <p className="mt-6 flex items-center gap-3" data-reveal style={delay(200)}>
+              <span className="h-px w-8 bg-flare" aria-hidden />
+              <span className="body-he text-sm text-bone/80">
+                מאת{" "}
+                <Link href={a.author.url} className="link-flare text-bone">
+                  {a.author.name}
+                </Link>
+              </span>
+              <span className="spec spec-sm text-asphalt-2">FOUNDER · BALLERZ</span>
+            </p>
+          )}
         </Container>
       </header>
 

@@ -32,6 +32,8 @@ export type Article = {
   date: string;
   /** ISO. מתי התוכן שונה בפועל. מעדכנים בכל שינוי (dateModified ו-sitemap) */
   updated?: string;
+  /** מחבר אמיתי, רק אחרי שקרא ואישר את הטקסט. בלי ערך: המאמר חתום בשם BALLERZ */
+  author?: { name: string; nameEn: string; url: string };
   readingMinutes: number;
   topicEn: string;
   topicHe: string;

@@ -21,6 +21,8 @@ export const parentArticles: Article[] = [
     published: true,
     date: "2026-12-21",
     updated: "2026-12-21",
+    // עמרי קרא ואישר את המאמר וביקש לחתום בשמו, 2026-12-21
+    author: { name: "עמרי ליברטי", nameEn: "OMRI LIBERTY", url: "/about" },
     readingMinutes: 6,
     topicEn: "FOR PARENTS",
     topicHe: "להורים",
