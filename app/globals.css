@@ -426,3 +426,20 @@ input[type="number"] { -moz-appearance: textfield; }
     conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--t) * 2) var(--t) repeat-x,
     linear-gradient(#000 0 0) top / 100% calc(100% - var(--t)) no-repeat;
 }
+
+/* =====================================================================
+ * נקודת המוקד של כל תמונה (2026-12-21).
+ * object-cover חותך לפי המרכז כברירת מחדל, ובחיתוך רחב או צר זה חתך פנים.
+ * כאן נקבע לכל תמונה איפה הפנים והכדור, כדי שהחיתוך ישמור אותם בכל גודל.
+ * זה ב-@layer base, ולכן מחלקה מקומית כמו object-[50%_10%] עדיין גוברת.
+ * ===================================================================== */
+@layer base {
+  img[src*="play-drive.jpg"] { object-position: 50% 15%; }
+  img[src*="play-contest.jpg"] { object-position: 50% 25%; }
+  img[src*="play-reach.jpg"] { object-position: 50% 15%; }
+  img[src*="play-shot.jpg"] { object-position: 50% 5%; }
+  img[src*="coach-teaching.jpg"] { object-position: 50% 0%; }
+  img[src*="intent-notes.jpg"] { object-position: 50% 8%; }
+  img[src*="standard-huddle.jpg"] { object-position: 20% 40%; }
+  img[src*="hero.jpg"] { object-position: 40% 50%; }
+}
