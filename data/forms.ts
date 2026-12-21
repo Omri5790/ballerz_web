@@ -92,18 +92,18 @@ export const schoolGoals = [
   "עדיין בבירור",
 ];
 
+/**
+ * טופס תיאום פגישה לבתי ספר: 4 שדות חובה ואחד רשות (2026-12-21).
+ * יישוב, שכבות, מספר תלמידים, סל תקציבי ומייל נשאלים בפגישה.
+ * השמות לא השתנו, כדי שה-webhook ימשיך לקבל את אותם מפתחות.
+ * goal נשאר: הכפתור של סדנת ELEMENTS מוביל לבחירה "סדנת ELEMENTS (היכרות)".
+ */
 export const schoolFormFields: FormField[] = [
   { name: "contactName", label: "שם", type: "text", required: true, autoComplete: "name" },
   { name: "role", label: "תפקיד", type: "select", options: schoolRoles, required: true },
-  { name: "schoolName", label: "שם בית הספר", type: "text", required: true, span: 2 },
-  { name: "city", label: "יישוב", type: "text", required: true },
-  { name: "grades", label: "שכבות רלוונטיות", type: "text", placeholder: "לדוגמה: ד׳–ו׳" },
-  { name: "students", label: "מספר תלמידים משוער", type: "text", placeholder: "לדוגמה: קבוצה אחת של 15" },
-  { name: "basket", label: "מאיזה סל תקציבי", type: "text", placeholder: "הכלה והשתלבות / חברתי־ערכי / עדיין לא ידוע" },
-  { name: "goal", label: "מה הייתם רוצים להשיג?", type: "select", options: schoolGoals, span: 2 },
+  { name: "schoolName", label: "שם בית הספר", type: "text", required: true },
   { name: "phone", label: "טלפון", type: "tel", required: true, autoComplete: "tel" },
-  { name: "email", label: "מייל", type: "email", autoComplete: "email" },
-  { name: "notes", label: "הערות", type: "textarea", span: 2 },
+  { name: "goal", label: "מה מעניין אתכם? (לא חובה)", type: "select", options: schoolGoals, span: 2 },
 ];
 
 export const clubFormFields: FormField[] = [

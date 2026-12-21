@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PageHero from "@/components/layout/PageHero";
 import Section from "@/components/ui/Section";
 import Button from "@/components/ui/Button";
@@ -11,7 +10,6 @@ import ElementsGrid from "@/components/sections/ElementsGrid";
 import ElementsWorkshop from "@/components/sections/ElementsWorkshop";
 import { schoolFormFields } from "@/data/forms";
 import { elements, elementsCopy } from "@/data/elements";
-import { publishedArticles } from "@/data/articles";
 import {
   gefen,
   gefenCopy,
@@ -68,10 +66,10 @@ export default function SchoolsPage() {
       >
         <div className="flex flex-wrap gap-4">
           <Button href="#school-contact" variant="flare" size="lg">
-            דברו איתנו
+            לתיאום פגישה
           </Button>
-          <Button href="#gefen" variant="bone" size="lg">
-            האפשרויות בגפ״ן
+          <Button href="#workshop" variant="bone" size="lg">
+            סדנת ELEMENTS
           </Button>
         </div>
       </PageHero>
@@ -157,8 +155,24 @@ export default function SchoolsPage() {
       {/* 03 — סדנת ELEMENTS */}
       <ElementsWorkshop index="03" />
 
-      {/* 04 — מה שהמחקר מראה */}
-      <Section id="evidence" index="04" label="THE EVIDENCE" meta="PEER REVIEWED" tone="ink">
+      {/* 04 — מה אומרים */}
+      <Section index="04" label="WHAT THEY SAY" meta="REAL MESSAGES" tone="ink">
+        <div className="grid gap-8 md:grid-cols-12 md:gap-14">
+          <h2 className="display t-h2 md:col-span-6" data-reveal>
+            REAL MESSAGES<span className="text-flare">.</span>
+          </h2>
+          <p className="body-he text-bone/70 md:col-span-6 md:pt-3" data-reveal style={delay(120)}>
+            הודעות אמיתיות מהורים ומאנשי מקצוע. לא כתבנו אף מילה בשמם, ולא פרסמנו
+            המלצה שלא נאמרה.
+          </p>
+        </div>
+        <div className="mt-12">
+          <Testimonials audience="schools" />
+        </div>
+      </Section>
+
+      {/* 05 — מה שהמחקר מראה */}
+      <Section id="evidence" index="05" label="THE EVIDENCE" meta="PEER REVIEWED" tone="ink">
         <div className="grid gap-8 md:grid-cols-12 md:gap-14">
           <h2 className="display t-h2 md:col-span-5" data-reveal>
             WHAT THE
@@ -198,30 +212,13 @@ export default function SchoolsPage() {
 
         <div className="mt-10 flex flex-wrap gap-4" data-reveal>
           <Button href="/schools/articles" variant="bone" size="lg">
-            לכל הכתבות המבוססות־מחקר
+            לכתבות לצוות החינוכי
           </Button>
         </div>
       </Section>
 
-      {/* רצועת תמונה */}
-      <div className="bg-ink px-5 pb-14 md:px-8 md:pb-20" data-reveal>
-        <div className="mx-auto max-w-[1400px]">
-          <MediaSlot
-            slot="1V1 UNDER PRESSURE · B/W · 21:9"
-            src="/media/play-finish.jpg"
-            alt="שחקן מסיים מעל מגן באימון אחד על אחד"
-            index="SB1"
-            ratio="21/9"
-            sizes="100vw"
-          />
-          <p className="body-he mt-4 max-w-2xl border-s-2 border-flare ps-4 text-sm text-asphalt-2">
-            אחד על אחד הוא הסיטואציה שבה פוקוס, אומץ ויצירתיות נמדדים באותה שנייה.
-          </p>
-        </div>
-      </div>
-
-      {/* 05 — הכלה */}
-      <Section index="05" label="INCLUSION" meta="A DIFFERENT CHANNEL" tone="ink2">
+      {/* 06 — הכלה */}
+      <Section index="06" label="INCLUSION" meta="A DIFFERENT CHANNEL" tone="ink2">
         <div className="grid gap-8 md:grid-cols-12 md:gap-14">
           <div className="md:col-span-6">
             <h2 className="display t-h2" data-reveal>
@@ -265,47 +262,6 @@ export default function SchoolsPage() {
           </p>
         </div>
       </Section>
-
-      <div className="bg-ink-2 px-5 pb-14 md:px-8 md:pb-20" data-reveal>
-        <div className="mx-auto grid max-w-[1400px] gap-px bg-asphalt/30 sm:grid-cols-3">
-          <MediaSlot slot="HANDLE UNDER PRESSURE · B/W · 1:1" src="/media/play-handle.jpg" alt="שחקן מכדרר מול מגן" index="SC1" ratio="1/1" sizes="(max-width: 640px) 100vw, 32vw" />
-          <MediaSlot slot="SHOT · B/W · 1:1" src="/media/play-shot.jpg" alt="שחקן בקליעה" index="SC2" ratio="1/1" sizes="(max-width: 640px) 100vw, 32vw" />
-          <MediaSlot slot="COACHING · B/W · 1:1" src="/media/coach-teaching.jpg" alt="מאמן מסביר לשחקן" index="SC3" ratio="1/1" sizes="(max-width: 640px) 100vw, 32vw" />
-        </div>
-      </div>
-
-      {/* 06 — מה אומרים */}
-      <Section index="06" label="WHAT THEY SAY" meta="REAL MESSAGES" tone="ink">
-        <div className="grid gap-8 md:grid-cols-12 md:gap-14">
-          <h2 className="display t-h2 md:col-span-6" data-reveal>
-            REAL MESSAGES<span className="text-flare">.</span>
-          </h2>
-          <p className="body-he text-bone/70 md:col-span-6 md:pt-3" data-reveal style={delay(120)}>
-            הודעות אמיתיות מהורים ומאנשי מקצוע. לא כתבנו אף מילה בשמם, ולא פרסמנו
-            המלצה שלא נאמרה.
-          </p>
-        </div>
-        <div className="mt-12">
-          <Testimonials audience="schools" />
-        </div>
-      </Section>
-
-      {/* רצועת תמונה */}
-      <div className="bg-ink px-5 pb-14 md:px-8 md:pb-20" data-reveal>
-        <div className="mx-auto max-w-[1400px]">
-          <MediaSlot
-            slot="SMALL GROUP · B/W · 21:9"
-            src="/media/player-group.jpg"
-            alt="קבוצה קטנה באימון BALLERZ"
-            index="SB2"
-            ratio="21/9"
-            sizes="100vw"
-          />
-          <p className="body-he mt-4 max-w-2xl border-s-2 border-flare ps-4 text-sm text-asphalt-2">
-            קבוצה קטנה. כל ילד מגיע לכדור, וכל ילד נדרש לדבר.
-          </p>
-        </div>
-      </div>
 
       {/* 07 — גפ״ן */}
       <Section id="gefen" index="07" label="PROCUREMENT" meta="GEFEN · MOE DATABASE" tone="bone">
@@ -398,7 +354,7 @@ export default function SchoolsPage() {
 
         <div className="mt-10 flex flex-wrap gap-4" data-reveal>
           <Button href="#school-contact" variant="flare" size="lg">
-            דברו איתנו על התכנית
+            לתיאום פגישה
           </Button>
         </div>
       </Section>
@@ -445,77 +401,8 @@ export default function SchoolsPage() {
         </div>
       </Section>
 
-      {/* רצועת תמונה */}
-      <div className="bg-ink px-5 pb-14 md:px-8 md:pb-20" data-reveal>
-        <div className="mx-auto max-w-[1400px]">
-          <MediaSlot
-            slot="TRAINING NOTES · B/W · 21:9"
-            src="/media/intent-notes.jpg"
-            alt="רישומי אימון של BALLERZ"
-            index="SB3"
-            ratio="21/9"
-            sizes="100vw"
-          />
-          <p className="body-he mt-4 max-w-2xl border-s-2 border-flare ps-4 text-sm text-asphalt-2">
-            התכנית כתובה מראש: מה עובדים, באיזה סדר, ומה נרשם בסוף כל מפגש.
-          </p>
-        </div>
-      </div>
-
-      {/* 09 — כתבות */}
-      {publishedArticles.length > 0 && (
-        <Section index="09" label="ARTICLES" meta="EVERY NUMBER HAS A SOURCE" tone="ink2">
-          <div className="grid gap-8 md:grid-cols-12 md:gap-14">
-            <div className="md:col-span-5">
-              <h2 className="display t-h2" data-reveal>
-                WHAT THE
-                <br />
-                RESEARCH SAYS<span className="text-flare">.</span>
-              </h2>
-              <p className="display-he t-h2-he mt-4 text-bone" data-reveal style={delay(90)}>
-                כתבות לצוות החינוכי
-              </p>
-              <p className="body-he mt-5 max-w-sm text-bone/70" data-reveal style={delay(140)}>
-                האלמנטים, אחד-אחד, מול מה שהמחקר באמת מראה — ומול מה שהוא לא מראה.
-              </p>
-              <Button href="/schools/articles" variant="bone" size="lg" className="mt-8">
-                לכל הכתבות
-              </Button>
-            </div>
-
-            <ul className="md:col-span-7">
-              {publishedArticles.slice(0, 3).map((a, i) => (
-                <li key={a.slug} data-reveal style={delay(70 * i)}>
-                  <Link
-                    href={"/schools/articles/" + a.slug}
-                    className="group flex flex-col gap-2 border-b border-asphalt/30 py-6 first:border-t first:border-asphalt/30"
-                  >
-                    <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <span className="display text-[1.15rem] leading-none text-bone transition-colors duration-500 group-hover:text-flare md:text-[1.35rem]">
-                        {a.titleEn}
-                      </span>
-                      <span className="spec spec-sm text-asphalt-2">
-                        {a.readingMinutes} MIN
-                      </span>
-                    </span>
-                    <span className="display-he text-[1.02rem] text-bone/90">{a.titleHe}</span>
-                    <span className="body-he text-sm text-asphalt-2">{a.takeaway}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Section>
-      )}
-
-      <div className="bg-ink px-5 pb-14 md:px-8 md:pb-20" data-reveal>
-        <div className="mx-auto max-w-[1400px]">
-          <MediaSlot slot="PULL-UP OVER A REACH · B/W · 21:9" src="/media/play-contest.jpg" alt="שחקן קולע מעל יד של מגן" index="SB4" ratio="21/9" sizes="100vw" />
-        </div>
-      </div>
-
-      {/* 10 — יצירת קשר */}
-      <Section id="school-contact" index="10" label="TALK TO US" meta="SCHOOL LEAD" tone="ink">
+      {/* 09 — פגישה */}
+      <Section id="school-contact" index="09" label="BOOK A MEETING" meta="20 MIN · NO COMMITMENT" tone="ink">
         <div className="grid gap-12 md:grid-cols-12 md:gap-14">
           <div className="md:col-span-7">
             <h2 className="display t-h2" data-reveal>
@@ -524,17 +411,17 @@ export default function SchoolsPage() {
               MINUTES<span className="text-flare">.</span>
             </h2>
             <p className="body-he lead mt-5 max-w-xl text-bone/80" data-reveal style={delay(100)}>
-              שיחה קצרה כדי להבין מי התלמידים, מה המטרה ומאיזה סל. בלי התחייבות, וגם
-              בלי להבטיח שזה מתאים לכל בית ספר.
+              פגישה של 20 דקות, בטלפון או בבית הספר. מבינים מי התלמידים ומה המטרה, ובודקים
+              אם סדנת ELEMENTS מתאימה לכם. בלי התחייבות.
             </p>
 
             <div className="mt-10">
               <LeadForm
                 kind="school"
                 fields={schoolFormFields}
-                submitLabel="בואו נדבר"
+                submitLabel="לתיאום פגישה"
                 successTitle="WE GOT IT."
-                successBody="קיבלנו את הפרטים. נחזור אליכם לתיאום שיחה קצרה."
+                successBody="קיבלנו את הפרטים. נחזור אליכם לתיאום פגישה."
               />
             </div>
           </div>
