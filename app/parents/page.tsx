@@ -17,7 +17,7 @@ import { delay } from "@/lib/cn";
 export const metadata: Metadata = {
   title: "פיתוח שחקני כדורסל לנוער: המדריך להורים | מודיעין וירושלים",
   description:
-    "הילד מתאמן הרבה ולא מקבל דקות? ככה עובד מועדון BALLERZ: אבחון, תוכנית לכ-90 יום באפליקציה, אימון בקבוצה קטנה ומדידה מול נקודת הפתיחה. מכיתה ז׳ ומעלה.",
+    "הילד מתאמן הרבה ולא מקבל דקות? ככה עובד מועדון BALLERZ: שיחת אפיון, תוכנית אישית באפליקציה, אימון בקבוצה קטנה ומדידה מול נקודת הפתיחה. מכיתה ה׳ ומעלה.",
   alternates: { canonical: "/parents" },
 };
 
@@ -40,7 +40,7 @@ export default function ParentsPage() {
       >
         <div className="flex flex-wrap gap-4">
           <Button href={cta.join.href} variant="flare" size="lg">
-            לתיאום אימון ניסיון
+            לתיאום שיחת אפיון
           </Button>
           <Button href="#how" variant="bone" size="lg">
             איך זה עובד

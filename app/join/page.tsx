@@ -10,7 +10,7 @@ import { cta } from "@/data/site";
 export const metadata: Metadata = {
   title: "הרשמה — אימוני כדורסל ופיתוח שחקנים",
   description:
-    "השארת פרטים להצטרפות לתכנית BALLERZ: אימון Player Development שבועי, תכנית עבודה עצמאית, מעקב ומדידות. מרכזים במודיעין ובירושלים, מכיתה ז׳ ומעלה.",
+    "השארת פרטים להצטרפות לתכנית BALLERZ: אימון Player Development שבועי, תכנית עבודה עצמאית, מעקב ומדידות. מרכזים במודיעין ובירושלים, מכיתה ה׳ ומעלה.",
   alternates: { canonical: "/join" },
 };
 

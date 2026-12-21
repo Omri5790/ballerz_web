@@ -45,7 +45,7 @@ const allCenters: Center[] = [
     status: "open",
     statusLabel: "רישום פתוח",
     location: "[MODIIN VENUE]", // TODO: שם האולם המדויק
-    ages: "כיתה ז׳ ומעלה",
+    ages: "כיתה ה׳ ומעלה",
     level: "שחקנים שמשחקים בקבוצה",
     trainingDay: "שבת",
     trainingTime: "11:00",
@@ -60,7 +60,7 @@ const allCenters: Center[] = [
     status: "open",
     statusLabel: "רישום פתוח",
     location: "[JERUSALEM VENUE]", // TODO: שם האולם המדויק
-    ages: "כיתה ז׳ ומעלה",
+    ages: "כיתה ה׳ ומעלה",
     level: "שחקנים שמשחקים בקבוצה",
     trainingDay: "[TRAINING DAY]", // TODO
     trainingTime: "[TIME]", // TODO
@@ -78,7 +78,7 @@ const allCenters: Center[] = [
     status: "soon",
     statusLabel: "הרשמה בקרוב",
     location: "[MEVASERET VENUE]",
-    ages: "כיתה ז׳ ומעלה",
+    ages: "כיתה ה׳ ומעלה",
     level: "שחקנים שמשחקים בקבוצה",
     trainingDay: "[TRAINING DAY]",
     trainingTime: "[TIME]",

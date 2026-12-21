@@ -141,7 +141,7 @@ export default function RegisterBlock({
           >
             <h3 className="spec text-flare">ENTRY STANDARD</h3>
             <p className="body-he mt-3 text-sm text-bone/80">
-              מכיתה ז׳ ומעלה, לשחקנים שמשחקים כדורסל באופן קבוע במסגרת קבוצתית. זו אינה
+              מכיתה ה׳ ומעלה, לשחקנים שמשחקים כדורסל באופן קבוע במסגרת קבוצתית. זו אינה
               מסגרת כדורסל ראשונה.
             </p>
           </div>

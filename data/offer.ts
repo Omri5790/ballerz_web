@@ -23,7 +23,7 @@ export const offerStack: OfferItem[] = [
   {
     index: "02",
     en: "PLAYER MAP + ENTRY ASSESSMENT",
-    he: "Player Map ואבחון פתיחה",
+    he: "Player Map ושיחת אפיון",
     line: "איפה אתה היום, מה הפער, ומה הפוקוס הראשון.",
   },
   {
@@ -74,7 +74,7 @@ export const membership = {
   includes: [
     "האפליקציה של BALLERZ: תוכנית שבועית ומעקב",
     "אימון Player Development שבועי",
-    "Player Map ואבחון פתיחה",
+    "Player Map ושיחת אפיון",
     "תכנית עבודה עצמאית",
     "מעקב שבועי",
     "מדידות והערכת התקדמות",

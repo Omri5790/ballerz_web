@@ -92,7 +92,7 @@ export default function WhatYouGet({ index = "07" }: { index?: string }) {
           <div className="mt-6 border border-ink/20 bg-ink p-6" data-reveal style={delay(220)}>
             <span className="spec text-flare">ENTRY STANDARD</span>
             <p className="body-he mt-3 text-[0.95rem] text-bone/80">
-              מכיתה ז׳ ומעלה, לשחקנים שכבר משחקים במסגרת קבוצתית. זו אינה מסגרת
+              מכיתה ה׳ ומעלה, לשחקנים שכבר משחקים במסגרת קבוצתית. זו אינה מסגרת
               כדורסל ראשונה.
             </p>
           </div>

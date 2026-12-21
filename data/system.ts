@@ -79,7 +79,7 @@ export const skillAreas: SkillArea[] = [
  * ה-offer המלא נמצא ב-data/offer.ts (offerStack).
  */
 export const playerValue: { en: string; he: string; note?: string }[] = [
-  { en: "PLAYER MAP", he: "Player Map ואבחון פתיחה" },
+  { en: "PLAYER MAP", he: "Player Map ושיחת אפיון" },
   { en: "WEEKLY SESSION", he: "אימון Player Development שבועי" },
   { en: "SMALL GROUPS", he: "עבודה בקבוצות קטנות" },
   { en: "INDEPENDENT PLAN", he: "תכנית עבודה עצמאית" },

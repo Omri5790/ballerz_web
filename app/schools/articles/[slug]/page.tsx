@@ -31,6 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: a.dek,
       url: site.url + "/schools/articles/" + a.slug,
       publishedTime: a.date,
+      modifiedTime: a.updated ?? a.date,
+      images: a.heroImage ? [{ url: site.url + a.heroImage }] : undefined,
     },
   };
 }
@@ -47,6 +49,11 @@ export default async function ArticlePage({ params }: Props) {
   if (!a) notFound();
 
   const others = publishedArticles.filter((x) => x.slug !== a.slug).slice(0, 2);
+  // כתבת גג: מקשרת לכתבות האלמנטים. כתבת אלמנט: מקשרת חזרה לגג
+  const related = (a.related ?? [])
+    .map((s) => publishedArticles.find((x) => x.slug === s))
+    .filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const hub = publishedArticles.find((x) => x.related?.includes(a.slug));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -55,6 +62,8 @@ export default async function ArticlePage({ params }: Props) {
     description: a.dek,
     inLanguage: "he",
     datePublished: a.date,
+    dateModified: a.updated ?? a.date,
+    image: a.heroImage ? [site.url + a.heroImage] : undefined,
     author: { "@type": "Organization", name: site.name },
     publisher: { "@type": "Organization", name: site.name },
     mainEntityOfPage: site.url + "/schools/articles/" + a.slug,
@@ -128,6 +137,43 @@ export default async function ArticlePage({ params }: Props) {
           <ArticleBody body={a.body} />
         </Container>
       </Section>
+
+      {/* ---------- כתבות האלמנטים / כתבת הגג ---------- */}
+      {(related.length > 0 || hub) && (
+        <Section index="—" label="ELEMENTS" meta={related.length > 0 ? "READ BY ELEMENT" : "THE BIG PICTURE"} tone="ink">
+          {related.length > 0 ? (
+            <ul className="grid gap-px bg-asphalt/30 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((o, i) => (
+                <li key={o.slug} data-reveal style={delay(50 * i)}>
+                  <Link
+                    href={"/schools/articles/" + o.slug}
+                    className="group flex h-full flex-col gap-3 bg-ink p-6 transition-colors duration-500 hover:bg-ink-2"
+                  >
+                    <span className="spec spec-sm text-flare">{o.topicEn}</span>
+                    <span className="display-he text-[1.05rem] text-bone transition-colors duration-500 group-hover:text-flare">
+                      {o.titleHe}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            hub && (
+              <Link
+                href={"/schools/articles/" + hub.slug}
+                className="group block border border-asphalt/40 p-7 transition-colors duration-500 hover:border-flare md:p-9"
+                data-reveal
+              >
+                <span className="spec spec-sm block text-flare">{hub.topicEn}</span>
+                <span className="display-he mt-3 block text-[1.2rem] text-bone transition-colors duration-500 group-hover:text-flare">
+                  {hub.titleHe}
+                </span>
+                <span className="body-he mt-3 block text-sm text-asphalt-2">{hub.takeaway}</span>
+              </Link>
+            )
+          )}
+        </Section>
+      )}
 
       {/* ---------- מקורות ---------- */}
       <Section
@@ -204,8 +250,11 @@ export default async function ArticlePage({ params }: Props) {
         </div>
 
         <div className="mt-12 flex flex-wrap gap-4" data-reveal>
-          <Button href="/schools#school-contact" variant="flare" size="lg">
-            דברו איתנו על התכנית
+          <Button href="/schools#workshop" variant="flare" size="lg">
+            לסדנת ELEMENTS
+          </Button>
+          <Button href="/schools#school-contact" variant="bone" size="lg">
+            דברו איתנו
           </Button>
           <Button href="/schools/articles" variant="bone" size="lg">
             לכל הכתבות
