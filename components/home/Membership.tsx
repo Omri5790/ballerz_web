@@ -40,7 +40,7 @@ export default function Membership({ index = "11" }: { index?: string }) {
 
         <div className="md:col-span-7" data-reveal style={delay(140)}>
           <div className="border border-ink bg-ink p-7 text-bone md:p-10">
-            <div className="flex flex-col gap-1 border-b border-asphalt/35 pb-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <div className="flex flex-col gap-1.5 border-b border-asphalt/35 pb-5">
               <span className="spec text-flare">{membership.titleEn}</span>
               <span className="label-he text-asphalt-2">{membership.terms}</span>
             </div>

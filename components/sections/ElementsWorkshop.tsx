@@ -64,18 +64,18 @@ export default function ElementsWorkshop({ index }: { index: string }) {
 
         {/* משימות לדוגמה */}
         <div className="mt-16 md:mt-24">
-          <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <div>
             <h3 className="display t-h3" data-reveal>
               ONE TASK. ONE ELEMENT<span className="text-flare">.</span>
             </h3>
-            <p className="body-he max-w-md text-sm text-asphalt-2" data-reveal style={delay(80)}>
+            <p className="body-he mt-4 max-w-2xl text-bone/75" data-reveal style={delay(80)}>
               {workshop.tasksIntro}
             </p>
           </div>
           <ul className="mt-8 grid gap-px bg-asphalt/30 md:grid-cols-3">
             {workshop.tasks.map((t, i) => (
               <li key={t.en} className="group bg-ink p-7 md:p-8" data-reveal style={delay(70 * i)}>
-                <div className="flex items-baseline justify-between gap-4 border-b border-asphalt/30 pb-4">
+                <div className="flex items-baseline gap-4 border-b border-asphalt/30 pb-4">
                   <span className="spec text-flare">TASK {String(i + 1).padStart(2, "0")}</span>
                   <span className="display display-wide text-[0.8rem] leading-none text-asphalt-2">
                     {t.en}

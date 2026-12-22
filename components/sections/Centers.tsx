@@ -118,7 +118,7 @@ export default function Centers({
         })}
       </ul>
 
-      <div className="mt-10 flex flex-col gap-4 border-t border-asphalt/25 pt-8 sm:flex-row sm:items-center sm:justify-between" data-reveal>
+      <div className="mt-10 flex flex-col gap-4 border-t border-asphalt/25 pt-8 sm:flex-row sm:items-center sm:gap-8" data-reveal>
         <p className="body-he max-w-xl text-sm text-asphalt-2">
           רוצה מרכז BALLERZ בעיר שלך?{" "}
           <Link

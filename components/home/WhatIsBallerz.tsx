@@ -84,7 +84,7 @@ export default function WhatIsBallerz({ index = "02" }: { index?: string }) {
         />
 
         <div className="relative my-px">
-          <div className="tape flex flex-col gap-2 px-5 py-6 md:flex-row md:items-center md:justify-between md:px-8 md:py-7">
+          <div className="tape flex flex-col gap-2 px-5 py-6 md:px-8 md:py-7">
             <div className="flex items-center gap-4">
               <span className="spec text-ink/60">B</span>
               <span className="display display-wide text-[1.25rem] leading-none text-ink md:text-[2rem]">
@@ -133,7 +133,7 @@ export default function WhatIsBallerz({ index = "02" }: { index?: string }) {
 
 function LayerBand({ en, he, index }: { en: string; he: string; index: string }) {
   return (
-    <div className="flex flex-col gap-2 border border-asphalt/40 bg-ink-2 px-5 py-6 md:flex-row md:items-center md:justify-between md:px-8 md:py-7">
+    <div className="flex flex-col gap-2 border border-asphalt/40 bg-ink-2 px-5 py-6 md:px-8 md:py-7">
       <div className="flex items-center gap-4">
         <span className="spec text-asphalt-2">{index}</span>
         <span className="display display-wide text-[1.25rem] leading-none text-bone/85 md:text-[2rem]">

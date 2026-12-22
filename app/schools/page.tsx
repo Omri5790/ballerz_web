@@ -323,7 +323,7 @@ export default function SchoolsPage() {
         >
           {activeGefenOptions.map((o, i) => (
             <li key={o.id} className="bg-bone-2 p-7 md:p-9" data-reveal style={delay(80 * i)}>
-              <div className="flex items-baseline justify-between gap-4 border-b border-ink/15 pb-4">
+              <div className="flex items-baseline gap-4 border-b border-ink/15 pb-4">
                 <span className="spec text-flare">{o.index}</span>
                 <span className="label-he text-ink/50">{o.baskets.length} סלים</span>
               </div>
@@ -433,12 +433,12 @@ export default function SchoolsPage() {
                 {elements.map((el) => (
                   <li
                     key={el.index}
-                    className="flex items-baseline justify-between gap-4 border-b border-asphalt/22 py-3 last:border-0"
+                    className="grid grid-cols-[5rem_1fr] items-baseline gap-4 border-b border-asphalt/22 py-3 last:border-0"
                   >
-                    <span className="display display-wide text-[0.95rem] leading-none text-bone">
+                    <span className="body-he text-bone">{el.he}</span>
+                    <span className="display display-wide text-[0.8rem] leading-none text-asphalt-2">
                       {el.en}
                     </span>
-                    <span className="body-he text-sm text-asphalt-2">{el.he}</span>
                   </li>
                 ))}
               </ul>

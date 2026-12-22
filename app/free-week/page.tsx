@@ -146,9 +146,9 @@ export default function FreeWeekPage() {
       {/* ================= קטעים מהאימונים המוקלטים ================= */}
       <section className="bg-ink text-bone">
         <div className={cn(wrap, "py-12 lg:py-16")}>
-          <div className="lg:flex lg:items-end lg:justify-between lg:gap-16">
+          <div>
             <h2 className="display-he text-[2rem] lg:text-[2.75rem]">{drills.title}</h2>
-            <p className="mt-3 max-w-[34rem] lg:mt-0">{drills.body}</p>
+            <p className="mt-3 max-w-[34rem]">{drills.body}</p>
           </div>
           <DrillClips />
         </div>
