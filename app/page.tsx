@@ -5,6 +5,7 @@ import PlayerPath from "@/components/home/PlayerPath";
 import Proof from "@/components/home/Proof";
 import FounderStrip from "@/components/home/FounderStrip";
 import AuthorityStrip from "@/components/home/AuthorityStrip";
+import WeeklyNumbers from "@/components/home/WeeklyNumbers";
 import AppShowcase from "@/components/sections/AppShowcase";
 import FinalCta from "@/components/sections/FinalCta";
 import OtherWorlds from "@/components/sections/OtherWorlds";
@@ -64,6 +65,7 @@ export default function HomePage() {
       {/* 02 */} <WhatIsBallerz index="02" />
       {/* 03 */} <PlayerPath index="03" />
       {/* 04 */} <AppShowcase index="04" />
+      <WeeklyNumbers />
       {/* 05 */} <Proof index="05" />
       {/* 06 */} <FounderStrip index="06" />
       <FinalCta freeWeek={cta.freeWeek.href} />
