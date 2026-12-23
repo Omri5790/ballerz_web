@@ -9,7 +9,7 @@ export default function WeeklyNumbers() {
   if (!weekly.published) return null;
   return (
     <section aria-label="המספרים של השבוע" className="border-t border-asphalt/35 bg-ink-2 text-bone">
-      <Container className="grid gap-8 py-12 md:grid-cols-[1.2fr_auto_auto] md:items-end md:gap-16 md:py-16">
+      <Container className="grid gap-8 py-12 md:grid-cols-[1.2fr_auto_auto_auto] md:items-end md:gap-16 md:py-16">
         <div>
           <p className="body-he text-sm text-asphalt-2">
             <bdi>{`${short(weekly.from)} – ${short(weekly.to)}`}</bdi>
@@ -23,6 +23,7 @@ export default function WeeklyNumbers() {
         </div>
         <Figure value={weekly.shots} label="זריקות" flare />
         <Figure value={weekly.workouts} label="אימונים" />
+        {weekly.legs > 0 && <Figure value={weekly.legs} label="מתוכם רגליים ואתלטיות" />}
       </Container>
     </section>
   );

@@ -9,6 +9,9 @@ export const weekly = {
   to: "2026-12-23",
   shots: 764,
   workouts: 16,
+  /** מתוך האימונים: עבודת רגליים ואתלטיקה יחד */
+  legs: 12,
   shots28: 3828,
   workouts28: 41,
+  legs28: 33,
 };
