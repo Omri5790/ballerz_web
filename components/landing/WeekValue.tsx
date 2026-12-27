@@ -1,7 +1,7 @@
 import { weekValue } from "@/data/freeWeek";
 import { cn } from "@/lib/cn";
 
-/** מה מקבלים בשבוע, מול המחירון האמיתי. בלי "שווי" מומצא. */
+/** מה מקבלים בשבוע. בלי מחירים. */
 export default function WeekValue({ tone = "dark", className }: { tone?: "dark" | "light"; className?: string }) {
   const light = tone === "light";
   return (
@@ -17,7 +17,7 @@ export default function WeekValue({ tone = "dark", className }: { tone?: "dark" 
             )}
           >
             <span>{i.what}</span>
-            <span className={cn("text-[0.92rem] sm:text-end", light ? "text-ink/60" : "text-bone/60")}>{i.price}</span>
+            <span className={cn("text-[0.92rem] sm:text-end", light ? "text-ink/60" : "text-bone/60")}>{i.note}</span>
           </li>
         ))}
       </ul>

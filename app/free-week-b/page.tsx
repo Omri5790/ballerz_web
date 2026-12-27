@@ -169,7 +169,6 @@ export default function FreeWeekLetterPage() {
                   <dt>
                     <span className="block text-[1.15rem] font-bold leading-snug">{it.name}</span>
                     <span className="mt-0.5 block text-base leading-snug text-ink/75">{it.detail}</span>
-                    {"usual" in it && <span className="mt-1 block text-[0.9rem] leading-snug text-ink/55">{it.usual}</span>}
                   </dt>
                   <dd className="text-[1.15rem] font-bold leading-snug">{it.price}</dd>
                 </div>

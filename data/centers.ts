@@ -44,7 +44,7 @@ const allCenters: Center[] = [
     cityEn: "MODI'IN",
     status: "open",
     statusLabel: "רישום פתוח",
-    location: "[MODIIN VENUE]", // TODO: שם האולם המדויק
+    location: "מרכז הספורט העירוני, עמק זבולון 5",
     ages: "כיתה ה׳ ומעלה",
     level: "שחקנים שמשחקים בקבוצה",
     trainingDay: "שבת",
