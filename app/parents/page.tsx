@@ -2,17 +2,15 @@ import type { Metadata } from "next";
 import PageHero from "@/components/layout/PageHero";
 import Section from "@/components/ui/Section";
 import Button from "@/components/ui/Button";
-import AuthorityStrip from "@/components/home/AuthorityStrip";
 import AppShowcase from "@/components/sections/AppShowcase";
-import Testimonials from "@/components/sections/Testimonials";
-import FounderStrip from "@/components/home/FounderStrip";
+import Proof from "@/components/home/Proof";
+import TrialForm from "@/components/sections/TrialForm";
+import StickyCta from "@/components/landing/StickyCta";
 import Faq from "@/components/sections/Faq";
-import FinalCta from "@/components/sections/FinalCta";
-import ArticlesTeaser from "@/components/sections/ArticlesTeaser";
 import Membership from "@/components/home/Membership";
 import Centers from "@/components/sections/Centers";
 import { faq } from "@/data/faq";
-import { parentsPage, parentPains, parentSteps, parentFit } from "@/data/parentsPage";
+import { parentsPage, parentSteps, parentFit } from "@/data/parentsPage";
 import { parents } from "@/data/community";
 import { cta } from "@/data/site";
 import { delay } from "@/lib/cn";
@@ -37,7 +35,8 @@ const faqJsonLd = {
 /**
  * העמוד המלא של המועדון, להורים ולשחקנים (2026-12-21).
  * דף הבית הוא הדלת, וכאן כל הפירוט: איך זה עובד, מה כוללת החברות, מרכזים ושאלות.
- * פעולה אחת בכל העמוד: השארת פרטים.
+ * לא חוזרים כאן על הכאבים, הסמכות והמאמן: הם בדף הבית (2026-12-27).
+ * פעולה אחת בכל העמוד: תיאום אימון ניסיון.
  */
 export default function ParentsPage() {
   return (
@@ -46,6 +45,7 @@ export default function ParentsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
+      <div data-sticky-after>
       <PageHero
         eyebrow="FOR PARENTS"
         meta="WHAT YOU SHOULD KNOW"
@@ -61,44 +61,18 @@ export default function ParentsPage() {
         lead={parentsPage.lead}
       >
         <div className="flex flex-wrap gap-4">
-          <Button href={cta.freeWeekParents.href} variant="flare" size="lg">
-            {cta.freeWeekParents.label}
+          <Button href="#trial" variant="flare" size="lg">
+            {cta.trial.label}
           </Button>
           <Button href="#how" variant="bone" size="lg">
             איך זה עובד
           </Button>
         </div>
       </PageHero>
+      </div>
 
-      <AuthorityStrip />
-
-      {/* 01: הכאבים */}
-      <Section index="01" label="WHAT WE HEAR" meta="FROM PARENTS" tone="ink">
-        <h2 className="display-he t-h1-he max-w-3xl text-bone" data-reveal>
-          מה אנחנו שומעים מהורים.
-          <br />
-          <span className="text-flare">ומה אנחנו עושים עם זה.</span>
-        </h2>
-
-        <ul className="mt-12 grid gap-px bg-asphalt/30 md:mt-16">
-          {parentPains.map((p, i) => (
-            <li
-              key={p.pain}
-              className="grid gap-3 bg-ink p-6 md:grid-cols-12 md:items-baseline md:gap-10 md:p-8"
-              data-reveal
-              style={delay(70 * i)}
-            >
-              <p className="display-he text-[1.25rem] leading-snug text-bone md:col-span-5 md:text-[1.5rem]">
-                {p.pain}
-              </p>
-              <p className="body-he text-[1rem] text-bone/70 md:col-span-7">{p.answer}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      {/* 02: השיטה */}
-      <Section id="how" index="02" label="THE METHOD" meta="4 STEPS" tone="bone">
+      {/* 01: השיטה */}
+      <Section id="how" index="01" label="THE METHOD" meta="4 STEPS" tone="bone" compact>
         <div className="grid gap-8 md:grid-cols-12 md:gap-14">
           <p className="display t-h1 text-ink md:col-span-6" data-reveal>
             ONE PROBLEM.
@@ -124,34 +98,21 @@ export default function ParentsPage() {
         </ol>
 
         <div className="mt-10 flex flex-wrap items-center gap-5" data-reveal>
-          <Button href={cta.freeWeekParents.href} variant="flare" size="lg">
-            {cta.freeWeekParents.label}
+          <Button href="#trial" variant="flare" size="lg">
+            {cta.trial.label}
           </Button>
-          <span className="body-he text-sm text-ink/60">נחזור אליכם לשיחת אפיון. בלי תשלום בשלב הזה.</span>
+          <span className="body-he text-sm text-ink/60">האימון הראשון עלינו, בלי התחייבות.</span>
         </div>
       </Section>
 
-      {/* 03: האפליקציה */}
-      <AppShowcase index="03" />
+      {/* 02: האפליקציה */}
+      <AppShowcase index="02" />
 
-      {/* 04: מה כוללת החברות */}
-      <Membership index="04" />
+      {/* 03: מה כוללת החברות */}
+      <Membership index="03" />
 
-      {/* 05: הוכחות */}
-      <Section index="05" label="PROOF" meta="REAL MESSAGES" tone="ink">
-        <h2 className="display-he t-h1-he max-w-3xl text-bone" data-reveal>
-          מה הורים כתבו לנו.
-        </h2>
-        <p className="body-he mt-4 max-w-xl text-bone/70" data-reveal style={delay(100)}>
-          הודעות אמיתיות מהורים וממאמנים. לא כתבנו אף מילה בשמם.
-        </p>
-        <div className="mt-10 md:mt-14">
-          <Testimonials audience="players" />
-        </div>
-      </Section>
-
-      {/* 06: למי זה מתאים, ומה אנחנו לא מבטיחים */}
-      <Section index="06" label="STRAIGHT TALK" meta="FIT" tone="ink2">
+      {/* 04: למי זה מתאים, ומה אנחנו לא מבטיחים */}
+      <Section index="04" label="STRAIGHT TALK" meta="FIT" tone="ink2" compact>
         <h2 className="display-he t-h1-he max-w-3xl text-bone" data-reveal>
           זה לא מתאים לכל ילד. וזה בסדר.
         </h2>
@@ -185,27 +146,18 @@ export default function ParentsPage() {
           <span className="spec text-asphalt-2">WHAT WE DON&apos;T PROMISE</span>
           <p className="body-he mt-3 text-[1rem] text-bone/85">{parents.honest}</p>
         </div>
-
-        <div className="mt-10" data-reveal>
-          <Button href={cta.freeWeekParents.href} variant="flare" size="lg">
-            {cta.freeWeekParents.label}
-          </Button>
-        </div>
       </Section>
 
-      {/* 07: המאמן */}
-      <FounderStrip index="07" />
+      <Proof ids={["merav", "sarit", "renana"]} />
 
-      {/* 08: מרכזים */}
-      <Centers index="08" />
+      {/* 05: מרכזים */}
+      <Centers index="05" />
 
-      {/* 09: שאלות */}
-      <Faq index="09" />
+      {/* 06: שאלות */}
+      <Faq index="06" />
 
-      {/* 10: מאמרים */}
-      <ArticlesTeaser index="10" />
-
-      <FinalCta freeWeek={cta.freeWeekParents.href} />
+      <TrialForm />
+      <StickyCta label={cta.trial.label} href="#trial" untilForm />
     </>
   );
 }

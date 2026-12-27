@@ -8,7 +8,7 @@ import { delay } from "@/lib/cn";
 
 export default function Membership({ index = "11" }: { index?: string }) {
   return (
-    <Section id="membership" index={index} label="MEMBERSHIP" meta="ONE CLUB" tone="bone">
+    <Section id="membership" index={index} label="MEMBERSHIP" meta="ONE CLUB" tone="bone" compact>
       <div className="grid gap-10 md:grid-cols-12 md:gap-14">
         <div className="md:col-span-5">
           <h2 className="display t-h2 text-ink" data-reveal>
@@ -26,7 +26,7 @@ export default function Membership({ index = "11" }: { index?: string }) {
           </p>
           <MeasureBar className="mt-8 max-w-[240px] text-ink/25" />
 
-          <div className="mt-9" data-reveal style={delay(200)}>
+          <div className="mt-9 hidden md:block" data-reveal style={delay(200)}>
             <MediaSlot
               slot="FINISHING OVER A REACH · B/W · 4:5"
               src="/media/play-reach.jpg"

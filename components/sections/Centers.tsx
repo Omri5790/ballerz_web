@@ -19,6 +19,7 @@ export default function Centers({
       label="TRAINING CENTERS"
       meta={`${String(centers.length).padStart(2, "0")} OPEN`}
       tone="ink2"
+      compact
     >
       {showHeadline && (
         <div className="grid gap-7 md:grid-cols-12 md:gap-14">
@@ -45,7 +46,7 @@ export default function Centers({
           return (
             <li key={c.id} data-reveal style={delay(90 * i)}>
               <div className="group grid gap-6 border-t border-asphalt/35 py-8 last:border-b md:grid-cols-12 md:items-center md:gap-8">
-                <div className="overflow-hidden md:col-span-3">
+                <div className="hidden overflow-hidden md:col-span-3 md:block">
                   <MediaSlot
                     slot={`${c.cityEn} CENTER · B/W · 4:5`}
                     src={c.image}

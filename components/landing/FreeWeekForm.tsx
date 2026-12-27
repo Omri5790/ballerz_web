@@ -18,9 +18,9 @@ const inputBase =
   "block h-13 w-full border bg-white px-4 text-base text-ink placeholder:text-asphalt " +
   "transition-colors focus:border-ink focus:outline-2 focus:outline-offset-0 focus:outline-flare";
 
-function whatsappUrl(who: Who, v: Record<FieldName, string>, source: string) {
+function whatsappUrl(opening: string, v: Record<FieldName, string>, source: string) {
   const text = [
-    copy.whatsapp[who],
+    opening,
     "",
     `שם השחקן/ית: ${v.name}`,
     `כיתה: ${v.grade}`,
@@ -40,10 +40,13 @@ export default function FreeWeekForm({
   id,
   title = copy.title,
   cta = freeWeekCta,
+  whatsapp = copy.whatsapp,
 }: {
   id: string;
   title?: string;
   cta?: string;
+  /** משפט הפתיחה של הודעת הוואטסאפ, לפי מי שממלא */
+  whatsapp?: Record<Who, string>;
 }) {
   const [who, setWho] = useState<Who>("parent");
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
@@ -80,7 +83,7 @@ export default function FreeWeekForm({
 
     // וואטסאפ נפתח מיד, בתוך הלחיצה, כדי שחוסם חלונות לא יעצור אותו
     const source = campaignSource();
-    const url = whatsappUrl(who, values, source);
+    const url = whatsappUrl(whatsapp[who], values, source);
     window.open(url, "_blank", "noopener");
     setSentUrl(url);
     if (who === "parent") trackLead();

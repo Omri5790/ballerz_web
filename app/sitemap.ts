@@ -8,8 +8,8 @@ import { publishedParentArticles } from "@/data/parentArticles";
  * לא משתמשים בזמן הבנייה, כי אז כל עדכון באתר נראה לגוגל כאילו כל העמודים השתנו.
  */
 const allRoutes = [
-  { path: "/", priority: 1, updated: "2026-12-21" },
-  { path: "/parents", priority: 0.9, updated: "2026-12-21" },
+  { path: "/", priority: 1, updated: "2026-12-27" },
+  { path: "/parents", priority: 0.9, updated: "2026-12-27" },
   { path: "/personal-coaching", priority: 0.8, updated: "2026-12-21" },
   { path: "/articles", priority: 0.8, updated: "2026-12-21" },
   { path: "/combine", priority: 0.95, updated: "2026-11-24" },

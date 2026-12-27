@@ -76,16 +76,16 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            {/* CTA קבוע — ה-CTA המרכזי בתקופת ההשקה */}
+            {/* CTA קבוע: אימון ניסיון */}
             <Link
-              href={cta.combine.href}
+              href={cta.trial.href}
               className="group relative hidden items-center gap-3 overflow-hidden border border-flare bg-flare px-5 py-3 text-[0.82rem] font-medium leading-none text-ink transition-colors duration-500 hover:text-bone sm:inline-flex"
             >
               <span
                 aria-hidden
                 className="absolute inset-0 origin-[left] scale-x-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
               />
-              <span className="relative z-10">{cta.combine.label}</span>
+              <span className="relative z-10">{cta.trial.label}</span>
             </Link>
 
             <button
@@ -124,22 +124,15 @@ export default function Header() {
         <div className="grid-lab absolute inset-0 opacity-40" aria-hidden />
 
         <nav className="relative mt-20 flex flex-col px-5" aria-label="ניווט מובייל">
-          {primaryNav.map((item, i) => (
+          {primaryNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={close}
               className="group flex items-baseline justify-between gap-3 border-b border-asphalt/30 py-4"
             >
-              <span className="display text-[1.5rem] leading-none text-bone group-hover:text-flare">
-                {item.labelEn}
-              </span>
-              <span className="flex items-baseline gap-3">
-                <span className="text-sm text-asphalt-2">{item.label}</span>
-                <span className="spec spec-sm text-flare">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-              </span>
+              <span className="display-he text-[1.6rem] text-bone group-hover:text-flare">{item.label}</span>
+              <span className="spec spec-sm text-asphalt-2">{item.labelEn}</span>
             </Link>
           ))}
 
@@ -148,25 +141,14 @@ export default function Header() {
           </p>
         </nav>
 
-        {/* CTA תחתון — רוחב מלא */}
-        <div className="relative mt-8 flex flex-col gap-px bg-asphalt/30 p-px">
-          <Link href={cta.combine.href} onClick={close} className="bg-flare px-5 py-6 text-center">
-            <span className="spec block text-ink/70">STEP 01 · REGISTER</span>
-            <span className="display-he mt-1.5 block text-[1.15rem] text-ink">
-              {cta.combine.label}
-            </span>
-          </Link>
-          <div className="grid grid-cols-2 gap-px bg-asphalt/30">
-            <Link href={cta.centers.href} onClick={close} className="bg-ink px-4 py-5 text-center">
-              <span className="spec block text-asphalt-2">CENTERS</span>
-              <span className="mt-1 block text-sm text-bone">מרכזי האימון</span>
-            </Link>
-            <Link href={cta.join.href} onClick={close} className="bg-ink px-4 py-5 text-center">
-              <span className="spec block text-asphalt-2">JOIN</span>
-              <span className="mt-1 block text-sm text-bone">{cta.join.label}</span>
-            </Link>
-          </div>
-        </div>
+        {/* CTA תחתון: פעולה אחת, רוחב מלא */}
+        <Link
+          href={cta.trial.href}
+          onClick={close}
+          className="display-he relative mt-8 bg-flare px-5 py-6 text-center text-[1.2rem] text-ink"
+        >
+          {cta.trial.label}
+        </Link>
       </div>
     </>
   );

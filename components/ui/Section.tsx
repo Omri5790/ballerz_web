@@ -9,6 +9,8 @@ type SectionProps = {
   tone?: "ink" | "ink2" | "bone";
   className?: string;
   full?: boolean;
+  /** ריווח קצר יותר, לדפים שמובילים מהר לפעולה */
+  compact?: boolean;
   children: React.ReactNode;
 };
 
@@ -70,6 +72,7 @@ export default function Section({
   tone = "ink",
   className,
   full = false,
+  compact = false,
   children,
 }: SectionProps) {
   const toneClass =
@@ -82,7 +85,7 @@ export default function Section({
   return (
     <section
       id={id}
-      className={cn("relative overflow-hidden", toneClass, className)}
+      className={cn("relative overflow-hidden", toneClass, compact && "scroll-mt-8 md:scroll-mt-10", className)}
     >
       <div
         aria-hidden
@@ -94,7 +97,7 @@ export default function Section({
       {full ? (
         children
       ) : (
-        <Container className="py-20 md:py-28 lg:py-36">
+        <Container className={compact ? "py-14 md:py-20 lg:py-24" : "py-20 md:py-28 lg:py-36"}>
           {(index || label) && (
             <SectionIndex
               index={index}

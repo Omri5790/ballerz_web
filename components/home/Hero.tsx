@@ -8,7 +8,7 @@ import { delay } from "@/lib/cn";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink pb-8 pt-28 md:pb-12">
+    <section data-sticky-after className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink pb-8 pt-28 md:pb-12">
       {/* ---------- רקע ---------- */}
       <div className="absolute inset-0" aria-hidden>
         {site.heroVideo ? (
@@ -82,29 +82,27 @@ export default function Hero() {
           </span>
         </h1>
 
-        <p className="mt-5 md:mt-7" data-reveal style={delay(360)}>
-          <span className="display display-wide inline-block text-[0.95rem] leading-[1.15] text-asphalt-2 sm:text-[1.2rem] md:text-[1.6rem]">
-            EARN THE TRUST. EARN THE MINUTES.
-          </span>
-        </p>
-
         <div className="mt-8 grid gap-7 border-t border-asphalt/40 pt-7 md:mt-11 md:gap-10 lg:grid-cols-12 lg:items-end">
           <p
             className="body-he max-w-xl text-[0.98rem] leading-relaxed text-bone/80 md:text-base lg:col-span-6"
             data-reveal
             style={delay(440)}
           >
-            המאמן מכניס למשחק שחקן שהוא סומך עליו. ב-BALLERZ בונים את האמון הזה: מבינים
-            מה עוצר אותך, נותנים תוכנית לשבוע באפליקציה, ובודקים שהיא עוברת מהאימון למשחק.
+            הילד מתאמן הרבה, ועדיין מחכה לדקות? מוצאים את הדבר שעוצר אותו, ובונים לו
+            תוכנית אישית לכל השבוע. מתחילים באימון ניסיון.
             <span className="mt-2 block text-asphalt-2">
-              מכיתה ה׳ ומעלה · לשחקנים שכבר משחקים בקבוצה
+              מכיתה ה׳ ומעלה · לשחקנים ולשחקניות שכבר משחקים בקבוצה
             </span>
-            <Link href="/centers" className="link-flare mt-2 inline-block text-sm text-bone/80">
-              {centers.map((c) => c.city).join(" · ")}: ימים ושעות
+            <Link href="#trial" className="link-flare mt-2 inline-block text-[0.95rem] text-bone">
+              {centers
+                .map((c) =>
+                  c.trainingDay.startsWith("[") ? `${c.city}: בתיאום` : `${c.city}: ${c.trainingDay} ב-${c.trainingTime}`,
+                )
+                .join(" · ")}
             </Link>
           </p>
 
-          {/* פעולה אחת: השארת פרטים. ולמי שעוד בודק: איך זה עובד */}
+          {/* פעולה אחת: אימון ניסיון. ולמי שעוד בודק: איך זה עובד */}
           <div
             className="flex w-full flex-col gap-px bg-asphalt/40 sm:w-fit sm:flex-row lg:col-span-6 lg:ms-auto"
             data-reveal
@@ -115,7 +113,7 @@ export default function Hero() {
               className="group relative flex min-w-0 items-center justify-between gap-5 overflow-hidden bg-flare px-5 py-5 sm:min-w-[15rem] md:px-6"
             >
               <span className="relative z-10 min-w-0">
-                <span className="spec block text-ink/60 transition-colors duration-500 group-hover:text-flare">
+                <span className="label-he block text-ink/70 transition-colors duration-500 group-hover:text-flare">
                   {cta.heroPrimary.sub}
                 </span>
                 <span className="mt-1.5 block text-[0.95rem] font-medium text-ink transition-colors duration-500 group-hover:text-bone">
@@ -134,7 +132,7 @@ export default function Hero() {
               className="group relative flex min-w-0 items-center justify-between gap-5 overflow-hidden bg-ink-2 px-5 py-5 sm:min-w-[15rem] md:px-6"
             >
               <span className="relative z-10 min-w-0">
-                <span className="spec block text-asphalt-2 transition-colors duration-500 group-hover:text-ink/60">
+                <span className="label-he block text-asphalt-2 transition-colors duration-500 group-hover:text-ink/60">
                   {cta.heroSecondary.sub}
                 </span>
                 <span className="mt-1.5 block text-[0.95rem] text-bone transition-colors duration-500 group-hover:text-ink">

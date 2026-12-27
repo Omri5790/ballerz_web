@@ -42,8 +42,8 @@ export default function CentersPage() {
         lead="BALLERZ פועלת ביותר ממקום אחד. משנים את העיר, את האולם ואת הצוות — לא את התכנית."
       >
         <div className="flex flex-wrap gap-4">
-          <Button href={cta.combine.href} variant="flare" size="lg">
-            {cta.combine.label}
+          <Button href={cta.trial.href} variant="flare" size="lg">
+            {cta.trial.label}
           </Button>
           <Button href={cta.join.href} variant="bone" size="lg">
             {cta.join.label}

@@ -5,11 +5,11 @@ import { delay } from "@/lib/cn";
 
 /**
  * THE APP: ארבעה מסכים, השבוע של השחקן מההתחלה ועד המדידה.
- * נמצא בדף הבית ובעמוד ההורים.
+ * נמצא בעמוד ההורים. במובייל המסכים נגללים לצד, כדי לא להאריך את הדף.
  */
 export default function AppShowcase({ index, id = "app" }: { index?: string; id?: string }) {
   return (
-    <Section id={id} index={index} label={appCopy.eyebrow} meta="PLAYER · COACH" tone="ink2">
+    <Section id={id} index={index} label={appCopy.eyebrow} meta="PLAYER · COACH" tone="ink2" compact>
       <div className="grid gap-8 md:grid-cols-12 md:gap-14">
         <div className="md:col-span-6">
           <p className="display t-h1" data-reveal>
@@ -29,9 +29,9 @@ export default function AppShowcase({ index, id = "app" }: { index?: string; id?
         </div>
       </div>
 
-      <ol className="mt-12 grid gap-px bg-asphalt/30 sm:grid-cols-2 lg:grid-cols-4 md:mt-16">
+      <ol className="rail -mx-5 mt-10 flex snap-x snap-mandatory gap-px overflow-x-auto bg-asphalt/30 sm:mx-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 md:mt-14">
         {appScreens.map((s, i) => (
-          <li key={s.id} className="flex flex-col bg-ink-2 p-5 md:p-6" data-reveal style={delay(90 * i)}>
+          <li key={s.id} className="flex w-[78%] shrink-0 snap-start flex-col bg-ink-2 p-5 sm:w-auto md:p-6" data-reveal style={delay(90 * i)}>
             <div className="flex items-baseline gap-3">
               <span className="spec text-flare">{String(i + 1).padStart(2, "0")}</span>
               <span className="spec spec-sm text-asphalt-2">{s.en}</span>

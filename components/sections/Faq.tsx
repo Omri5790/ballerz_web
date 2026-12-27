@@ -1,25 +1,40 @@
+import Link from "next/link";
 import Section from "@/components/ui/Section";
 import MediaSlot from "@/components/ui/MediaSlot";
 import { faq } from "@/data/faq";
 import { delay } from "@/lib/cn";
 
 /** FAQ נטיבי עם <details> — נגיש, בלי JS, נפתח גם כש-JS כבוי */
-export default function Faq({ index = "13" }: { index?: string }) {
+export default function Faq({
+  index,
+  ids,
+  more,
+}: {
+  index?: string;
+  /** רק השאלות האלה, לפי הסדר. בלי ids מוצגות כולן */
+  ids?: readonly string[];
+  /** קישור לכל השאלות, כשמוצג רק חלק */
+  more?: string;
+}) {
+  const items = ids ? ids.flatMap((id) => faq.filter((f) => f.id === id)) : faq;
   return (
-    <Section id="faq" index={index} label="FAQ" meta="STRAIGHT ANSWERS" tone="ink">
+    <Section id="faq" index={index} label={index && "FAQ"} tone="ink2" compact>
       <div className="grid gap-10 md:grid-cols-12 md:gap-14">
         <div className="md:col-span-4">
-          <h2 className="display t-h2" data-reveal>
-            QUESTIONS<span className="text-flare">.</span>
+          <h2 className="display-he t-h1-he text-bone" data-reveal>
+            שאלות שהורים שואלים
           </h2>
-          <p className="display-he t-h2-he mt-4 text-bone" data-reveal style={delay(100)}>
-            שאלות ותשובות
-          </p>
           <p className="body-he mt-5 text-sm text-asphalt-2" data-reveal style={delay(140)}>
-            אם משהו לא מופיע כאן — שאלו אותנו בוואטסאפ. נענה ישר.
+            משהו לא מופיע כאן? שאלו אותנו בוואטסאפ. נענה ישר.
           </p>
 
-          <div className="mt-8" data-reveal style={delay(180)}>
+          {more && (
+            <Link href={more} className="link-flare mt-4 inline-block text-sm text-bone">
+              לכל השאלות
+            </Link>
+          )}
+
+          <div className="mt-8 hidden md:block" data-reveal style={delay(180)}>
             <MediaSlot
               slot="COACH ANSWERING A PLAYER · B/W · 4:5"
               src="/media/founder-coaching.jpg"
@@ -32,7 +47,7 @@ export default function Faq({ index = "13" }: { index?: string }) {
         </div>
 
         <div className="md:col-span-8">
-          {faq.map((item, i) => (
+          {items.map((item, i) => (
             <details
               key={item.id}
               className="faq-item group border-b border-asphalt/30 first:border-t first:border-asphalt/30"

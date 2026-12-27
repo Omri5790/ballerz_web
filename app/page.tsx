@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
-import WhatIsBallerz from "@/components/home/WhatIsBallerz";
-import PlayerPath from "@/components/home/PlayerPath";
+import AuthorityStrip from "@/components/home/AuthorityStrip";
+import Pains from "@/components/home/Pains";
+import TrialSteps from "@/components/home/TrialSteps";
+import ClubWeek from "@/components/home/ClubWeek";
+import WeeklyNumbers from "@/components/home/WeeklyNumbers";
 import Proof from "@/components/home/Proof";
 import FounderStrip from "@/components/home/FounderStrip";
-import AuthorityStrip from "@/components/home/AuthorityStrip";
-import WeeklyNumbers from "@/components/home/WeeklyNumbers";
-import AppShowcase from "@/components/sections/AppShowcase";
-import FinalCta from "@/components/sections/FinalCta";
-import OtherWorlds from "@/components/sections/OtherWorlds";
-import Ticker from "@/components/ui/Ticker";
+import Faq from "@/components/sections/Faq";
+import TrialForm from "@/components/sections/TrialForm";
+import StickyCta from "@/components/landing/StickyCta";
 import { cta, site } from "@/data/site";
 import { centers } from "@/data/centers";
 
 export const metadata: Metadata = {
   title: "BALLERZ — אקדמיית כדורסל ופיתוח שחקנים | מודיעין וירושלים",
   description:
-    "מועדון לפיתוח שחקני כדורסל מכיתה ה׳ ומעלה במודיעין ובירושלים. שיחת אפיון, תוכנית אישית באפליקציה, אימון בקבוצה קטנה ומדידה מול נקודת הפתיחה.",
+    "מועדון לפיתוח שחקני כדורסל מכיתה ה׳ ומעלה במודיעין ובירושלים. מתחילים באימון ניסיון: אימון עם הקבוצה, ואחריו אומרים לכם על מה לעבוד קודם.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "BALLERZ: דקות לא מקבלים. דקות מרוויחים.",
@@ -25,14 +25,6 @@ export const metadata: Metadata = {
     url: site.url,
   },
 };
-
-const tickerA = [
-  "EARN THE MINUTES",
-  "KNOW WHAT TO WORK ON",
-  "PLAYER DEVELOPMENT",
-  "DO THE WORK",
-  "BUILD YOUR GAME",
-];
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -56,20 +48,20 @@ export default function HomePage() {
       />
 
       {/*
-        דף הבית הוא דלת: מי אנחנו, למה לסמוך עלינו, ופעולה אחת (השארת פרטים).
-        הפירוט המלא (חברות, מרכזים, שאלות) יושב ב-/parents. החלטה מ-2026-12-21.
+        סדר הדף (2026-12-27): הכאב, ההצעה, מה מקבלים, למה לסמוך, שאלות, טופס.
+        פעולה אחת בכל הדף: תיאום אימון ניסיון. הפירוט המלא יושב ב-/parents.
       */}
-      {/* 01 */} <Hero />
+      <Hero />
       <AuthorityStrip />
-      <Ticker items={tickerA} tone="flare" />
-      {/* 02 */} <WhatIsBallerz index="02" />
-      {/* 03 */} <PlayerPath index="03" />
-      {/* 04 */} <AppShowcase index="04" />
+      <Pains />
+      <TrialSteps />
+      <ClubWeek />
       <WeeklyNumbers />
-      {/* 05 */} <Proof index="05" />
-      {/* 06 */} <FounderStrip index="06" />
-      <FinalCta freeWeek={cta.freeWeek.href} />
-      <OtherWorlds />
+      <Proof />
+      <FounderStrip />
+      <Faq ids={["age", "already-training", "minutes", "price"]} more="/parents#faq" />
+      <TrialForm />
+      <StickyCta label={cta.trial.label} href="#trial" untilForm />
     </>
   );
 }

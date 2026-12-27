@@ -1,18 +1,16 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Section";
-import { cta, entry, features, freeWeekEntry, site, whatsappLink } from "@/data/site";
+import { cta, entry, features, site, whatsappLink } from "@/data/site";
+import { trial } from "@/data/trial";
 import { combine } from "@/data/combine";
 import { centers } from "@/data/centers";
 import { delay } from "@/lib/cn";
 
-/**
- * freeWeek: כתובת דף שבוע הניסיון. כשהיא קיימת, הכרטיס הראשי מוביל לשבוע הניסיון
- * (דף הבית ועמוד ההורים), ו"השארת פרטים" נשאר משני.
- */
-export default function FinalCta({ freeWeek }: { freeWeek?: string } = {}) {
-  const main = freeWeek
-    ? { href: freeWeek, ...freeWeekEntry, label: cta.freeWeek.label }
-    : { href: cta.combine.href, stepEn: entry.stepEn, titleEn: entry.titleEn, body: entry.body, label: cta.combine.label };
+/** סוף העמודים המשניים. הכרטיס הראשי מוביל לאימון ניסיון, ו"השארת פרטים" נשאר משני. */
+export default function FinalCta() {
+  const main = features.combine
+    ? { href: cta.combine.href, stepEn: entry.stepEn, title: entry.titleEn, body: entry.body, label: cta.combine.label }
+    : { href: cta.trial.href, stepEn: "STEP 01 · THE TRIAL", title: trial.title, body: trial.short, label: cta.trial.label };
   const wa = whatsappLink("היי, הגעתי מהאתר של BALLERZ ואני רוצה לשמוע על התכנית 🏀");
 
   return (
@@ -57,10 +55,10 @@ export default function FinalCta({ freeWeek }: { freeWeek?: string } = {}) {
             <span className="spec block text-ink/60 transition-colors duration-500 group-hover:text-flare">
               {main.stepEn}
             </span>
-            <span className="display t-h2 mt-6 block text-ink transition-colors duration-500 group-hover:text-bone">
-              {main.titleEn[0]}
+            <span className="display-he t-h1-he mt-6 block text-ink transition-colors duration-500 group-hover:text-bone">
+              {main.title[0]}
               <br />
-              {main.titleEn[1]}
+              {main.title[1]}
             </span>
             <span className="body-he mt-4 block max-w-sm text-[0.95rem] text-ink/75 transition-colors duration-500 group-hover:text-bone/75">
               {main.body}

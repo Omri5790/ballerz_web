@@ -1,8 +1,10 @@
-import { testimonialsFor, type Audience } from "@/data/testimonials";
+import { testimonials, testimonialsFor, type Audience } from "@/data/testimonials";
 import { cn, delay } from "@/lib/cn";
 
 type Props = {
-  audience: Audience;
+  audience?: Audience;
+  /** המלצות מסוימות, לפי הסדר. גובר על audience */
+  ids?: readonly string[];
   tone?: "ink" | "ink2" | "bone";
   limit?: number;
 };
@@ -11,8 +13,10 @@ type Props = {
  * המלצות בפריסת עמודות (CSS columns) — מסתדרת יפה בכל כמות פריטים,
  * בלי חורים בגריד וכשהציטוטים באורכים שונים.
  */
-export default function Testimonials({ audience, tone = "ink2", limit }: Props) {
-  const all = testimonialsFor(audience);
+export default function Testimonials({ audience = "players", ids, tone = "ink2", limit }: Props) {
+  const all = ids
+    ? ids.flatMap((id) => testimonials.filter((t) => t.id === id && t.published))
+    : testimonialsFor(audience);
   const items = limit ? all.slice(0, limit) : all;
   if (items.length === 0) return null;
 

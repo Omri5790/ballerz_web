@@ -73,7 +73,6 @@ export const membership = {
 
   includes: [
     "האפליקציה של BALLERZ: תוכנית שבועית ומעקב",
-    "אימון Player Development שבועי",
     "Player Map ושיחת אפיון",
     "תכנית עבודה עצמאית",
     "מעקב שבועי",

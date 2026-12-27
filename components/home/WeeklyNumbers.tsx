@@ -9,8 +9,8 @@ export default function WeeklyNumbers() {
   if (!weekly.published) return null;
   return (
     <section aria-label="המספרים של השבוע" className="border-t border-asphalt/35 bg-ink-2 text-bone">
-      <Container className="grid gap-8 py-12 md:grid-cols-[1.2fr_auto_auto_auto] md:items-end md:gap-16 md:py-16">
-        <div>
+      <Container className="grid grid-cols-3 gap-x-4 gap-y-7 py-10 md:grid-cols-[1.2fr_auto_auto_auto] md:items-end md:gap-16 md:py-16">
+        <div className="col-span-3 md:col-span-1">
           <p className="body-he text-sm text-asphalt-2">
             <bdi>{`${short(weekly.from)} – ${short(weekly.to)}`}</bdi>
           </p>
@@ -32,8 +32,8 @@ export default function WeeklyNumbers() {
 function Figure({ value, label, flare }: { value: number; label: string; flare?: boolean }) {
   return (
     <div>
-      <p className={`display text-[4.5rem] leading-none md:text-[6rem] ${flare ? "text-flare" : ""}`}>{n(value)}</p>
-      <p className="body-he mt-2 text-lg font-bold">{label}</p>
+      <p className={`display text-[2.7rem] leading-none md:text-[6rem] ${flare ? "text-flare" : ""}`}>{n(value)}</p>
+      <p className="body-he mt-2 text-[0.95rem] font-bold leading-snug md:text-lg">{label}</p>
     </div>
   );
 }
