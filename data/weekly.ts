@@ -5,13 +5,13 @@
 export const weekly = {
   published: true,
   /** שבעה ימים, כולל שני הקצוות */
-  from: "2026-12-17",
-  to: "2026-12-23",
-  shots: 764,
+  from: "2026-12-20",
+  to: "2026-12-26",
+  shots: 3309,
   workouts: 16,
   /** מתוך האימונים: עבודת רגליים ואתלטיקה יחד */
-  legs: 12,
-  shots28: 3828,
-  workouts28: 41,
-  legs28: 33,
+  legs: 9,
+  shots28: 6462,
+  workouts28: 46,
+  legs28: 35,
 };
