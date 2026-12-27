@@ -15,7 +15,7 @@ export default function TrialSteps() {
         {trial.lead}
       </p>
 
-      <ol className="mt-8 grid md:mt-12 md:grid-cols-3 md:gap-10">
+      <ol className="mt-8 grid md:mt-12 md:grid-cols-2 md:gap-x-10 lg:grid-cols-4 lg:gap-x-8">
         {trial.steps.map((s, i) => (
           <li
             key={s.he}
@@ -25,7 +25,7 @@ export default function TrialSteps() {
           >
             <span className="display text-[2.4rem] leading-none text-flare md:text-[3.4rem]">{i + 1}</span>
             <div>
-              <h3 className="display-he text-[1.35rem] text-ink md:mt-5 md:text-[1.6rem]">{s.he}</h3>
+              <h3 className="display-he text-[1.35rem] text-ink md:mt-5 md:text-[1.45rem]">{s.he}</h3>
               <p className="body-he mt-2 text-[1rem] text-ink/75">{s.body}</p>
             </div>
           </li>

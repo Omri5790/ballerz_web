@@ -126,7 +126,7 @@ export const cta = {
    */
   trial: { label: "לתיאום אימון ניסיון", href: "/#trial" },
   heroPrimary: { label: "לתיאום אימון ניסיון", sub: "האימון הראשון עלינו", href: "#trial" },
-  heroSecondary: { label: "איך זה עובד", sub: "שלושה צעדים", href: "#how-trial" },
+  heroSecondary: { label: "איך זה עובד", sub: "ארבעה צעדים", href: "#how-trial" },
 } as const;
 
 /** קישור וואטסאפ ישיר — לשימוש ב-CTA משניים */
